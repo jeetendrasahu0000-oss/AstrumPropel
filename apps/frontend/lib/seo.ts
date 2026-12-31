@@ -1,10 +1,20 @@
+const DEFAULT_API_URL =
+  process.env.NODE_ENV === 'production'
+    ? 'https://astrumpropel.backend.amplify.app/api'
+    : 'http://localhost:4000/api';
+
+function normalizeApiUrl(rawUrl?: string): string {
+  const base = (rawUrl || DEFAULT_API_URL).trim().replace(/\/+$/, '');
+  return base.endsWith('/api') ? base : `${base}/api`;
+}
+
 export const SITE_CONFIG = {
   name: 'AstrumPropel',
   tagline: 'Engineering Tomorrow. Empowering Innovation.',
   description:
     'IT, Electronics, Robotics, Artificial Intelligence, Software Development and Digital Business Solutions.',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://astrumpropel.com',
-  apiUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api',
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://astrumpropel.amplify.app').replace(/\/+$/, ''),
+  apiUrl: normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL),
   email: process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'contact@astrumpropel.com',
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE || '+91 62614 78315, +91 74151 45429',
   phones: ['+91 62614 78315', '+91 74151 45429'],

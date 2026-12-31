@@ -30,7 +30,10 @@ import { HealthController } from './health.controller';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        uri: config.get<string>('DATABASE_URL') || 'mongodb://127.0.0.1:27017/astrumpropel',
+        uri:
+          config.get<string>('DATABASE_URL') ||
+          config.get<string>('MONGODB_URI') ||
+          'mongodb://127.0.0.1:27017/astrumpropel',
         serverSelectionTimeoutMS: 5000,
       }),
     }),

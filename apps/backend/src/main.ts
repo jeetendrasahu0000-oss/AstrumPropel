@@ -10,9 +10,16 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api');
 
-  const corsOrigins = (config.get<string>('CORS_ORIGINS') || 'http://localhost:3000')
+  const defaultCorsOrigins = [
+    'http://localhost:3000',
+    'https://astrumpropel.amplify.app',
+    'https://astrumpropel.com',
+    'https://www.astrumpropel.com',
+  ].join(',');
+
+  const corsOrigins = (config.get<string>('CORS_ORIGINS') || defaultCorsOrigins)
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   app.enableCors({
@@ -32,8 +39,9 @@ async function bootstrap() {
   );
 
   const port = Number(config.get<string>('PORT') || 4000);
-  await app.listen(port);
-  logger.log(`AstrumPropel API running on http://localhost:${port}/api`);
+  await app.listen(port, '0.0.0.0');
+  logger.log(`AstrumPropel API running on port ${port} (/api)`);
+  logger.log(`Allowed CORS origins: ${corsOrigins.join(', ')}`);
 }
 
 bootstrap();
