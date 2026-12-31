@@ -1,0 +1,23 @@
+{
+  "name": "AstrumPropel",
+  "short_name": "AstrumPropel",
+  "description": "Technology, AI, Robotics and Electronics Solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020807",
+  "theme_color": "#003F35",
+  "icons": [
+    {
+      "src": "/images/astrumpropel-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/astrumpropel-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

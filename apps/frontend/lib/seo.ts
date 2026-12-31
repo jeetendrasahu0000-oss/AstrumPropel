@@ -1,0 +1,117 @@
+export const SITE_CONFIG = {
+  name: 'AstrumPropel',
+  tagline: 'Engineering Tomorrow. Empowering Innovation.',
+  description:
+    'IT, Electronics, Robotics, Artificial Intelligence, Software Development and Digital Business Solutions.',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://astrumpropel.com',
+  apiUrl: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api',
+  email: process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'contact@astrumpropel.com',
+  phone: process.env.NEXT_PUBLIC_COMPANY_PHONE || '+91 62614 78315, +91 74151 45429',
+  phones: ['+91 62614 78315', '+91 74151 45429'],
+  address:
+    process.env.NEXT_PUBLIC_COMPANY_ADDRESS ||
+    'Bengaluru (Electronic City) • Indore (Bhawarkua) • Delhi NCR (Noida, Gaur City Mall)',
+  locations: [
+    'Electronic City, Bengaluru',
+    'Bhawarkua, Indore',
+    'Gaur City Mall, Noida (Delhi NCR)',
+  ],
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
+  bingVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || '',
+  socials: {
+    instagram: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || '',
+    linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || '',
+    facebook: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || '',
+    youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || '',
+  },
+};
+
+export function buildOrganizationJsonLd() {
+  const sameAs = Object.values(SITE_CONFIG.socials).filter(Boolean);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    logo: `${SITE_CONFIG.url}/images/astrumpropel-logo.png`,
+    description: SITE_CONFIG.description,
+    email: SITE_CONFIG.email,
+    ...(SITE_CONFIG.phone ? { telephone: SITE_CONFIG.phone } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
+}
+
+export function buildWebSiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE_CONFIG.url}/blog?search={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+export function buildServiceJsonLd(title: string, description: string, slug: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: title,
+    description,
+    provider: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+    url: `${SITE_CONFIG.url}/services/${slug}`,
+  };
+}
+
+export function buildBlogPostingJsonLd(post: {
+  title: string;
+  excerpt: string;
+  slug: string;
+  featuredImage?: string;
+  publishedAt?: string;
+  updatedAt?: string;
+  authorName?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    url: `${SITE_CONFIG.url}/blog/${post.slug}`,
+    ...(post.featuredImage ? { image: post.featuredImage } : {}),
+    datePublished: post.publishedAt || new Date().toISOString(),
+    dateModified: post.updatedAt || post.publishedAt || new Date().toISOString(),
+    author: {
+      '@type': 'Organization',
+      name: post.authorName || SITE_CONFIG.name,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_CONFIG.url}/images/astrumpropel-logo.png`,
+      },
+    },
+  };
+}
+
+export function buildBreadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}

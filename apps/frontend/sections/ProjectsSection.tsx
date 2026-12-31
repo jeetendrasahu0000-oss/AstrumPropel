@@ -1,0 +1,163 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FiArrowUpRight, FiSearch } from 'react-icons/fi';
+import { GlassCard } from '@/components/GlassCard';
+import { PROJECT_CATEGORIES, ProjectItem } from '@/lib/data';
+
+export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
+  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = projects.filter((project) => {
+    const matchesCategory = activeCategory === 'All' || project.category === activeCategory;
+    const matchesSearch =
+      !q ||
+      project.title.toLowerCase().includes(q) ||
+      project.summary.toLowerCase().includes(q) ||
+      project.technologies.some((t) => t.toLowerCase().includes(q));
+    return matchesCategory && matchesSearch;
+  });
+
+  return (
+    <section
+      id="projects"
+      className="relative border-t border-[#00D6A0]/12 bg-[#041512]/50 py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.24em] text-[#00D6A0] uppercase">
+              Our Work
+            </p>
+            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              Innovation <span className="text-emerald-glow">In Action.</span>
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm text-[#A5B8B1]">
+              Explore reference architectures and demonstration projects illustrating our technical
+              capabilities across AI, robotics, electronics, web, mobile, and 3D prototyping.
+            </p>
+          </div>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#00D6A0] transition hover:text-white"
+          >
+            <span>Explore full portfolio</span>
+            <FiArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* Search + Category Filters */}
+        <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap gap-2">
+            {PROJECT_CATEGORIES.map((category) => {
+              const active = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`rounded-full border px-4 py-2 text-xs font-medium tracking-wide transition ${
+                    active
+                      ? 'border-[#00D6A0] bg-[#00D6A0] text-[#020807] shadow-[0_0_20px_rgba(0,214,160,0.3)]'
+                      : 'border-[#00D6A0]/20 bg-[#020807]/60 text-[#A5B8B1] hover:border-[#00D6A0]/50 hover:text-white'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+          <div className="relative w-full lg:w-64">
+            <FiSearch className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A5B8B1]/60" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects..."
+              className="w-full rounded-full border border-[#00D6A0]/20 bg-[#020807]/70 py-2 pr-4 pl-10 text-xs text-white placeholder:text-[#A5B8B1]/50 focus:border-[#00D6A0] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        {/* Project Cards Grid */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project) => (
+              <motion.div
+                key={project.slug}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.28 }}
+              >
+                <GlassCard className="group flex h-full flex-col p-6">
+                  {/* Abstract emerald tech header banner */}
+                  <div className="relative mb-5 flex h-40 items-end overflow-hidden rounded-xl border border-[#00D6A0]/20 bg-gradient-to-br from-[#003F35]/65 via-[#041512] to-[#020807] p-4">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-35"
+                      style={{
+                        backgroundImage:
+                          'radial-gradient(circle at 80% 25%, rgba(0,214,160,0.45), transparent 55%)',
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-15"
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(rgba(0,214,160,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(0,214,160,0.4) 1px, transparent 1px)',
+                        backgroundSize: '26px 26px',
+                      }}
+                    />
+                    <div className="relative flex w-full items-center justify-between gap-2">
+                      <span className="rounded-full border border-[#00D6A0]/35 bg-[#020807]/75 px-3 py-1 text-[11px] font-medium text-[#00D6A0] backdrop-blur-md">
+                        {project.category}
+                      </span>
+                      {project.isDemo && (
+                        <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white/80 uppercase">
+                          Demo Showcase
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <h3 className="font-display text-lg font-semibold text-white transition group-hover:text-[#00D6A0]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#A5B8B1]">
+                    {project.summary}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/10 bg-[#020807]/70 px-2.5 py-1 text-[11px] text-[#A5B8B1]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="mt-6 inline-flex items-center gap-1.5 border-t border-white/10 pt-4 text-sm font-medium text-[#00D6A0] transition hover:text-white"
+                  >
+                    <span>View Case Study</span>
+                    <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                </GlassCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}
