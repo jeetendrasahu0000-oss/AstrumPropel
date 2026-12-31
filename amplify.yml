@@ -8,9 +8,9 @@ applications:
             - npm ci --prefix ../..
         build:
           commands:
-            - npm run build
+            - npx @aws-amplifygen3/adapter-nextjs
       artifacts:
-        baseDirectory: .next
+        baseDirectory: .amplify
         files:
           - '**/*'
       cache:
