@@ -39,7 +39,8 @@ async function bootstrap() {
   );
 
   const port = Number(config.get<string>('PORT') || 4000);
-  await app.listen(port, '0.0.0.0');
+  const host = process.env.HOST || '0.0.0.0';
+  await app.listen(port, host);
   logger.log(`AstrumPropel API running on port ${port} (/api)`);
   logger.log(`Allowed CORS origins: ${corsOrigins.join(', ')}`);
 }
