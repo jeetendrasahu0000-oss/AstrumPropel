@@ -6,6 +6,8 @@ node_modules/
 # Builds
 dist/
 .next/
+.amplify/
+.open-next/
 out/
 build/
 
