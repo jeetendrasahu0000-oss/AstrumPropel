@@ -5,10 +5,13 @@ applications:
       phases:
         preBuild:
           commands:
-            - npm ci --prefix ../..
+            - npm ci --include=dev --prefix ../..
+            - npm run build:shared --prefix ../..
         build:
           commands:
-            - npx @aws-amplifygen3/adapter-nextjs
+            - npx --yes @aws-amplifygen3/adapter-nextjs
+            - test -f .next/server/middleware-manifest.json
+            - test -f .amplify/deployment-manifest.json
       artifacts:
         baseDirectory: .amplify
         files:

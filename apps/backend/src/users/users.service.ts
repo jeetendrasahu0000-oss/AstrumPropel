@@ -8,34 +8,38 @@ export class UsersService {
   constructor(
     @InjectModel(AdminUser.name) private readonly userModel: Model<AdminUserDocument>,
   ) {}
-
+  
   findByEmail(email: string) {
     return this.userModel.findOne({ email: email.toLowerCase(), active: true }).exec();
   }
-
+  
+  createAdmin(data: { email: string; name: string; passwordHash: string; role: 'SUPER_ADMIN'; active: boolean }) {
+    return this.userModel.create(data);
+  }
+  
   findById(id: string) {
     return this.userModel
-      .findById(id)
-      .select('email name role active lastLoginAt createdAt')
-      .lean()
-      .exec();
+    .findById(id)
+    .select('email name role active lastLoginAt createdAt')
+    .lean()
+    .exec();
   }
-
+  
   findAll() {
     return this.userModel
-      .find()
-      .select('email name role active lastLoginAt createdAt')
-      .sort({ createdAt: -1 })
-      .lean()
-      .exec();
+    .find()
+    .select('email name role active lastLoginAt createdAt')
+    .sort({ createdAt: -1 })
+    .lean()
+    .exec();
   }
-
+  
   updateRefreshTokenHash(id: string, refreshTokenHash: string | null) {
     return this.userModel
-      .findByIdAndUpdate(id, { refreshTokenHash: refreshTokenHash ?? undefined })
-      .exec();
+    .findByIdAndUpdate(id, { refreshTokenHash: refreshTokenHash ?? undefined })
+    .exec();
   }
-
+  
   updateLastLogin(id: string) {
     return this.userModel.findByIdAndUpdate(id, { lastLoginAt: new Date() }).exec();
   }
