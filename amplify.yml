@@ -11,6 +11,7 @@ applications:
           commands:
             - npx --yes @aws-amplifygen3/adapter-nextjs
             - test -f .next/server/middleware-manifest.json
+            - test -f .amplify/deployment-manifest.json
       artifacts:
         baseDirectory: .amplify
         files:
