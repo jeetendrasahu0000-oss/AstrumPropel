@@ -1,6 +1,6 @@
 const DEFAULT_API_URL =
   process.env.NODE_ENV === 'production'
-    ? 'https://astrumpropel.backend.amplify.app/api'
+    ? 'https://astrumpropel-backend.amplify.app/api'
     : 'http://localhost:4000/api';
 
 function normalizeApiUrl(rawUrl?: string): string {
