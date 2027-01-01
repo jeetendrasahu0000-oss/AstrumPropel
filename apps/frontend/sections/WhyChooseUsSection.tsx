@@ -35,7 +35,7 @@ export function WhyChooseUsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.05 }}
-              className="group relative grid grid-cols-[auto_1fr] gap-x-4 overflow-hidden border-b border-white/10 py-5 transition-colors duration-300 hover:bg-white/[0.03] sm:block sm:border-b-0 sm:bg-[#020807] sm:p-8"
+              className="why-choose-card group relative grid grid-cols-[auto_1fr] gap-x-4 overflow-hidden border-b border-white/10 py-5 transition-colors duration-300 hover:bg-white/[0.03] sm:block sm:border-b-0 sm:bg-[#020807] sm:p-8"
             >
               <div className="inline-flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-[#00D6A0]/15 text-[#00D6A0] transition-transform duration-300 group-hover:scale-110">
                 <ServiceIcon iconKey={item.iconKey} className="h-5 w-5" />
