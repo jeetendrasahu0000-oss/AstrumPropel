@@ -87,7 +87,7 @@ export function ContactSection({ defaultService = '' }: { defaultService?: strin
   return (
     <section
       id="contact"
-      className="relative border-t border-[#00D6A0]/12 bg-[#041512]/55 py-24 sm:py-32"
+      className="relative border-t border-[#00D6A0]/12 bg-[#041512]/55 py-14 sm:py-20 lg:py-24"
     >
       <div
         aria-hidden="true"
