@@ -375,7 +375,7 @@ html[data-theme="light"] .logo-light {
   display: block !important;
 }
 
-/* Subtle clean shadow on Service / About / Hero image frames in Light Mode */
+html[data-theme="light"] #why-choose-us .why-choose-grid { background-color: rgba(0,63,53,0.08) !important; border-color: rgba(0,63,53,0.14) !important; } html[data-theme="light"] #why-choose-us .why-choose-card { background-color: #ffffff !important; border-color: rgba(0,63,53,0.14) !important; color: #061a15 !important; } html[data-theme="light"] #why-choose-us .why-choose-card:hover { background-color: #eefaf5 !important; } html[data-theme="light"] #why-choose-us .why-choose-heading { line-height: 1.15 !important; } /* Subtle clean shadow on Service / About / Hero image frames in Light Mode */
 html[data-theme="light"] section img {
   border-color: rgba(0, 63, 53, 0.14);
 }
