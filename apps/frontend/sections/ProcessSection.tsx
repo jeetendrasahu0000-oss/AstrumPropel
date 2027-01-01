@@ -9,7 +9,7 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative border-t border-white/10 bg-[#020807] py-24 sm:py-32"
+      className="relative border-t border-white/10 bg-[#020807] py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         {/* Top Meta Bar */}
