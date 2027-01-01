@@ -36,3 +36,13 @@ const nextConfig = {
   },
 };
 export default nextConfig;
+
+// Proxy unmatched /api/* requests to the Render backend (frontend app/api routes take precedence).
+nextConfig.rewrites = async () => ({
+  afterFiles: [
+    {
+      source: '/api/:path*',
+      destination: 'https://api.astrumpropel.com/api/:path*',
+    },
+  ],
+});
