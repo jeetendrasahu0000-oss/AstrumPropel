@@ -7,9 +7,9 @@ import { FiArrowUpRight, FiSearch } from 'react-icons/fi';
 import { GlassCard } from '@/components/GlassCard';
 import { PROJECT_CATEGORIES, ProjectItem } from '@/lib/data';
 
-export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+const PROJECT_IMAGES: Record<string, string> = { 'Digital Marketing': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80', 'App Development': 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80', 'Robotics & Automation': 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80', 'PCB & Electronics': 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80', 'IT Solutions': 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80', 'Artificial Intelligence': 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80' }; const projectImage = (project: ProjectItem) => (project as ProjectItem & { imageUrl?: string }).imageUrl || PROJECT_IMAGES[project.category] || 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80'; const projectImage = (project: ProjectItem) => (project as ProjectItem & { imageUrl?: string }).imageUrl || PROJECT_IMAGES[project.category] || 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80'; export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
+  const projectImage = (project: ProjectItem) => (project as ProjectItem & { imageUrl?: string }).imageUrl || PROJECT_IMAGES[project.category] || 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80'; export function ProjectsSection({ projects }: { projects: ProjectItem[] }) { const [activeCategory, setActiveCategory] = useState<string>('All');
+  export function ProjectsSection({ projects }: { projects: ProjectItem[] }) { const [activeCategory, setActiveCategory] = useState<string>('All'); const [searchQuery, setSearchQuery] = useState<string>('');
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = projects.filter((project) => {
