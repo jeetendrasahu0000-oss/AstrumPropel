@@ -12,16 +12,6 @@ const nextConfig = {
   },
   reactStrictMode: true,
   trailingSlash: false,
-  async redirects() {
-    return [
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.astrumpropel.com' }],
-        destination: 'https://astrumpropel.com/:path*',
-        permanent: true,
-      },
-    ];
-  },
   async headers() {
     return [
       {
