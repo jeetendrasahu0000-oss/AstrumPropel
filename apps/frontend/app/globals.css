@@ -483,3 +483,7 @@ html[data-theme="light"] main > section:first-of-type { background: radial-gradi
 html[data-theme="light"] main > section:first-of-type .bg-gradient-to-b { background-image: linear-gradient(to bottom, rgba(244, 247, 245, 0.85), rgba(244, 247, 245, 0.15), #f4f7f5) !important; }
 html[data-theme="light"] section.bg-\[\#020807\] { background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0, 214, 160, 0.16) 0%, rgba(244, 247, 245, 0) 55%), #f4f7f5 !important; }
 html[data-theme="light"] section.bg-\[\#020807\] .bg-gradient-to-b { background-image: linear-gradient(to bottom, rgba(244, 247, 245, 0.85), rgba(244, 247, 245, 0.15), #f4f7f5) !important; }
+html[data-theme="light"] main > section:first-of-type > div[aria-hidden="true"] { background: transparent !important; background-image: none !important; }
+html[data-theme="light"] main > section:first-of-type p { color: #334155 !important; }
+html[data-theme="light"] main > section:first-of-type span { color: #047857 !important; }
+html[data-theme="light"] main > section:first-of-type a { color: #0f172a !important; border-color: rgba(15, 23, 42, 0.35) !important; }
