@@ -83,7 +83,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-[#00D6A0]/15 bg-[#020807] pt-20 pb-10">
+    <footer className="relative border-t border-[#00D6A0]/15 bg-[#020807] pt-12 pb-8 sm:pt-14">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00D6A0]/45 to-transparent"
@@ -95,7 +95,7 @@ export function Footer() {
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* Top Row: Brand + Newsletter */}
-        <div className="grid gap-10 border-b border-white/10 pb-12 lg:grid-cols-12">
+        <div className="grid gap-8 border-b border-white/10 pb-8 sm:pb-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3">
               <div className="relative h-10 w-10">
@@ -181,13 +181,13 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Middle Row: Logical Public Route Columns */}
-        <div className="grid gap-8 py-8 sm:py-10 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Middle Row: 2-column compact grid on mobile / 5 columns on desktop */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-7 py-8 sm:gap-y-8 lg:grid-cols-5 lg:gap-8 lg:py-10">
           <div>
-            <h3 className="text-xs font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
               Company
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#A5B8B1]">
+            <ul className="mt-3 space-y-2 text-[13px] text-[#A5B8B1] sm:text-sm">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="transition hover:text-white">
@@ -199,10 +199,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
               Our Services
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#A5B8B1]">
+            <ul className="mt-3 space-y-2 text-[13px] text-[#A5B8B1] sm:text-sm">
               {SERVICE_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="transition hover:text-white">
@@ -214,10 +214,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
               Explore
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#A5B8B1]">
+            <ul className="mt-3 space-y-2 text-[13px] text-[#A5B8B1] sm:text-sm">
               {EXPLORE_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="transition hover:text-white">
@@ -229,10 +229,10 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
               Resources
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#A5B8B1]">
+            <ul className="mt-3 space-y-2 text-[13px] text-[#A5B8B1] sm:text-sm">
               {RESOURCE_LINKS.map((link) => (
                 <li key={link.href}>
                   {link.href.endsWith('.xml') ? (
@@ -247,10 +247,10 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <h3 className="mt-8 text-xs font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
+            <h3 className="mt-6 text-[11px] font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
               Legal
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#A5B8B1]">
+            <ul className="mt-3 space-y-2 text-[13px] text-[#A5B8B1] sm:text-sm">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="transition hover:text-white">
@@ -261,11 +261,11 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-xs font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
+          <div className="col-span-2 rounded-2xl border border-[#00D6A0]/15 bg-[#041512]/50 p-4 lg:col-span-1 lg:rounded-none lg:border-none lg:bg-transparent lg:p-0">
+            <h3 className="text-[11px] font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
               Contact &amp; Offices
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#A5B8B1]">
+            <ul className="mt-3 space-y-2.5 text-[13px] text-[#A5B8B1] sm:text-sm">
               <li className="flex items-start gap-2.5">
                 <FiMail className="mt-0.5 h-4 w-4 shrink-0 text-[#00D6A0]" />
                 <a href={`mailto:${SITE_CONFIG.email}`} className="break-all transition hover:text-white">
@@ -274,7 +274,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <FiPhone className="mt-0.5 h-4 w-4 shrink-0 text-[#00D6A0]" />
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-wrap gap-x-3 gap-y-1 lg:flex-col">
                   {SITE_CONFIG.phones.map((num) => (
                     <a
                       key={num}
@@ -288,9 +288,14 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#00D6A0]" />
-                <ul className="space-y-1 text-xs leading-relaxed">
+                <ul className="flex flex-wrap gap-1.5 text-xs lg:block lg:space-y-1 lg:leading-relaxed">
                   {SITE_CONFIG.locations.map((loc) => (
-                    <li key={loc}>{loc}</li>
+                    <li
+                      key={loc}
+                      className="rounded-full border border-[#00D6A0]/20 bg-[#020807]/60 px-2.5 py-0.5 lg:rounded-none lg:border-none lg:bg-transparent lg:p-0"
+                    >
+                      {loc}
+                    </li>
                   ))}
                 </ul>
               </li>
@@ -299,7 +304,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Bar (NO Admin / Private links) */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#A5B8B1]/75 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#A5B8B1]/75 sm:flex-row">
           <p>&copy; 2026 AstrumPropel. All Rights Reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/privacy-policy" className="transition hover:text-[#00D6A0]">
