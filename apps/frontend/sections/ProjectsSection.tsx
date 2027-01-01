@@ -146,7 +146,7 @@ export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
                   </div>
 
                   <Link
-                    href={`/projects/${project.slug}`}
+                    href={`/projects/${project.slug}`} aria-label={`View case study: ${project.title}`}
                     className="mt-6 inline-flex items-center gap-1.5 border-t border-white/10 pt-4 text-sm font-medium text-[#00D6A0] transition hover:text-white"
                   >
                     <span>View Case Study</span>
