@@ -28,8 +28,8 @@ export const SITE_CONFIG = {
     'Chhatarpur (MP)',
     'Noida',
   ],
-  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
-  bingVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || '',
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'ndbPu_VnenHlULMP6WM_ugPKEuaPyOUxcvhJMvobSmU',
+  bingVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || 'BD6AC8DFF93BFB3A5933760C650B55A1',
   socials: {
     instagram: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || 'https://www.instagram.com/astrum.propel/',
     linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/company/astrum-propel/',
