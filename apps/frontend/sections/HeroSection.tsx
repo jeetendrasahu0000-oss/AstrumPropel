@@ -24,7 +24,7 @@ export function HeroSection() {
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-10 pt-8 text-center sm:px-8 sm:pb-14 sm:pt-12">
         {/* Dominant Interactive Particle Wordmark */}
-        <h1 className="sr-only">AstrumPropel — Innovation. Technology. Intelligence. Excellence.</h1>
+        <h1 className="sr-only">Astrum Propel — Software, PCB Design, Robotics and AI Company in India</h1>
         <div className="relative h-[190px] w-full max-w-6xl sm:h-[280px] lg:h-[340px]">
           <ParticleWordmark text="ASTRUMPROPEL" />
         </div>
