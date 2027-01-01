@@ -13,7 +13,7 @@ const STATS = [
 
 export function AboutSection({ compact = true }: { compact?: boolean }) {
   return (
-    <section id="about" className="relative bg-[#020807] pt-10 pb-24 sm:pt-14 sm:pb-32">
+    <section id="about" className="relative bg-[#020807] py-14 sm:py-20 lg:py-24">
       {/* Subtle diagonal edge accent (inspired by editorial showcase transitions) */}
       <div
         aria-hidden="true"
