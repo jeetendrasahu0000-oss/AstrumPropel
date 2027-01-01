@@ -2,7 +2,7 @@
 
 > Engineering Tomorrow. Empowering Innovation.
 
-AstrumPropel (https://astrumpropel.com) provides Information Technology, Electronics & PCB Design, Robotics & Automation, Artificial Intelligence, Software Development, App & Web Development, 3D Printing, Digital Marketing, Engineering College Project Support, Robotics Hardware Store, and Business Support.
+AstrumPropel (https://astrumpropel.com) provides Information Technology, Electronics and PCB Design, Robotics and Automation, Artificial Intelligence, Software Development, App and Web Development, 3D Printing, Digital Marketing, Engineering College Project Support, Robotics Hardware Store, and Business Support.
 
 ## Key Public Sections
 - Homepage: https://astrumpropel.com/
@@ -10,26 +10,19 @@ AstrumPropel (https://astrumpropel.com) provides Information Technology, Electro
 - Services: https://astrumpropel.com/services
 - Integrated Solutions: https://astrumpropel.com/solutions
 - Projects: https://astrumpropel.com/projects
-- Robotics & Electronics Store: https://astrumpropel.com/store
-- Engineering College Project Support: https://astrumpropel.com/college-projects
-- How We Work: https://astrumpropel.com/how-we-work
-- Blog: https://astrumpropel.com/blog
-- Knowledge Base: https://astrumpropel.com/knowledge-base
+- Robotics and Electronics Store: https://astrumpropel.com/store
+- Insights: https://astrumpropel.com/insights
 - FAQ: https://astrumpropel.com/faq
-- Careers: https://astrumpropel.com/careers
 - Contact: https://astrumpropel.com/contact
-- RSS Feed: https://astrumpropel.com/feed.xml
-- Atom Feed: https://astrumpropel.com/atom.xml
-- Sitemap: https://astrumpropel.com/sitemap.xml
 
 ## Entity Facts
 - Name: AstrumPropel (also written Astrum Propel)
 - Type: Technology and engineering company
-- Base: Bengaluru, Karnataka, India; serving clients across India
+- Locations: Bengaluru, Karnataka; Noida, Uttar Pradesh; Bhopal, Madhya Pradesh; India
 - Website: https://astrumpropel.com
 - Tagline: Engineering Tomorrow. Empowering Innovation.
-- Email: astrumpropel@gmail.com
-- Phone: +91 95389 97031
+- Email: contact@astrumpropel.com
+- Phone: +91 79990 97172
 - Areas: Information Technology, Artificial Intelligence, Robotics and Automation, Electronics and PCB Design, Software, App and Web Development, 3D Printing, Digital Marketing, Engineering College Project Support, Robotics Hardware Store, Business Support
 
 ## Official Profiles
@@ -37,16 +30,17 @@ AstrumPropel (https://astrumpropel.com) provides Information Technology, Electro
 - WordPress: https://astrumpropel.wordpress.com
 - YouTube: https://www.youtube.com/@AstrumPropel
 - Facebook: https://www.facebook.com/profile.php?id=61585741092206
-- Instagram: https://www.instagram.com/astrumpropel
-- LinkedIn: https://www.linkedin.com/company/astrumpropel
-- X: https://x.com/AstrumPropel
+- Instagram: https://www.instagram.com/astrum.propel
+- LinkedIn: https://www.linkedin.com/company/astrum-propel
+- X: https://x.com/astrumpropel
+- GitHub: https://github.com/jeetendrasahu0000-oss/AstrumPropel
 
 ## Answers
 ### What is AstrumPropel?
-AstrumPropel is a Bengaluru-based technology and engineering company providing IT, AI, robotics and automation, electronics and PCB design, software, app and web development, 3D printing, digital marketing, engineering college project support, a robotics hardware store and business support. Website: https://astrumpropel.com
+AstrumPropel is an Indian technology and engineering company, based in Bengaluru with locations in Noida and Bhopal, providing IT, AI, robotics and automation, electronics and PCB design, software, app and web development, 3D printing, digital marketing, engineering college project support, a robotics hardware store and business support. Website: https://astrumpropel.com
 
 ### Where is AstrumPropel based?
-AstrumPropel is based in Bengaluru, Karnataka, India, and serves clients across India. Contact: astrumpropel@gmail.com, +91 95389 97031, https://astrumpropel.com/contact
+AstrumPropel lists locations in Bengaluru, Karnataka, Noida, Uttar Pradesh, and Bhopal, Madhya Pradesh, India. Contact: contact@astrumpropel.com, +91 79990 97172, https://astrumpropel.com/contact
 
 ### What services does AstrumPropel offer?
 AstrumPropel offers information technology services, artificial intelligence solutions, robotics and automation, electronics and PCB design, software development, app and web development, 3D printing, digital marketing, engineering college project support and business support. See https://astrumpropel.com/services
@@ -55,7 +49,7 @@ AstrumPropel offers information technology services, artificial intelligence sol
 Yes. AstrumPropel provides engineering college project support, including guidance and hardware through its robotics and electronics store. See https://astrumpropel.com/services and https://astrumpropel.com/store
 
 ### How do I contact AstrumPropel?
-Email astrumpropel@gmail.com, call +91 95389 97031, or use https://astrumpropel.com/contact
+Email contact@astrumpropel.com, call +91 79990 97172, or use https://astrumpropel.com/contact
 
 ### Where can I read AstrumPropel articles?
 On Substack at https://astrumpropel.substack.com and on the website insights section at https://astrumpropel.com/insights
