@@ -81,7 +81,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
                   href={`/services/${service.slug}`}
                   className="block overflow-hidden rounded-[2rem] border border-[#00D6A0]/22 bg-[#041512] shadow-[0_-24px_70px_rgba(0,0,0,0.68)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#00D6A0]/55 hover:-translate-y-0.5"
                 >
-                  <div className="relative h-[340px] w-full overflow-hidden sm:h-[430px] lg:h-[480px]">
+                  <div className="relative h-[430px] sm:h-[460px] w-full overflow-hidden sm:h-[430px] lg:h-[480px]">
                     <Image
                       src={imgSrc}
                       alt={`${service.title} — AstrumPropel`}
