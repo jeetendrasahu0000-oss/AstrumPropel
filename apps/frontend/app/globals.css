@@ -479,3 +479,7 @@ html[data-theme="light"] #services a:hover .group-hover\:bg-\[\#00D6A0\] svg {
 /* Light theme hero: force a light hero surface so dark hero text stays readable. */
 html[data-theme="light"] #home { background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0, 214, 160, 0.16) 0%, rgba(244, 247, 245, 0) 55%), #f4f7f5 !important; }
 html[data-theme="light"] #home .bg-gradient-to-b { background-image: linear-gradient(to bottom, rgba(244, 247, 245, 0.85), rgba(244, 247, 245, 0.15), #f4f7f5) !important; }
+html[data-theme="light"] main > section:first-of-type { background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0, 214, 160, 0.16) 0%, rgba(244, 247, 245, 0) 55%), #f4f7f5 !important; }
+html[data-theme="light"] main > section:first-of-type .bg-gradient-to-b { background-image: linear-gradient(to bottom, rgba(244, 247, 245, 0.85), rgba(244, 247, 245, 0.15), #f4f7f5) !important; }
+html[data-theme="light"] section.bg-\[\#020807\] { background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0, 214, 160, 0.16) 0%, rgba(244, 247, 245, 0) 55%), #f4f7f5 !important; }
+html[data-theme="light"] section.bg-\[\#020807\] .bg-gradient-to-b { background-image: linear-gradient(to bottom, rgba(244, 247, 245, 0.85), rgba(244, 247, 245, 0.15), #f4f7f5) !important; }
