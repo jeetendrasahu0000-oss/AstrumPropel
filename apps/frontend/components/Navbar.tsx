@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import { FiMenu, FiX, FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 const NAV_LINKS = [
@@ -98,7 +98,7 @@ const SERVICE_LINKS = [{label:'All Services',href:'/services'},{label:'IT Soluti
           })}
         </nav>
 
-        {(['Services','More'] as const).map((menu) => (<div key={menu} className="relative hidden lg:block"><button type="button" aria-haspopup="menu" aria-expanded={openMenu === menu} onClick={() => setOpenMenu(openMenu === menu ? null : menu)} className="rounded-full px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5">{menu} ▾</button>{openMenu === menu && (<div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-foreground/10 bg-white p-2 shadow-xl dark:bg-neutral-900">{(menu === 'Services' ? SERVICE_LINKS : MORE_LINKS).map((item) => (<Link key={item.href + item.label} href={item.href} role="menuitem" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground/80 hover:bg-foreground/5">{item.label}</Link>))}</div>)}</div>))} {/* Desktop CTA + Theme Toggle */}
+        {(['Services','More'] as const).map((menu) => (<div key={menu} className="relative hidden lg:block" onMouseEnter={() => setOpenMenu(menu)} onMouseLeave={() => setOpenMenu(null)}><button type="button" aria-haspopup="menu" aria-expanded={openMenu === menu} onClick={() => setOpenMenu(openMenu === menu ? null : menu)} className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-900/5 hover:text-neutral-950 dark:text-neutral-200 dark:hover:bg-white/10 dark:hover:text-white">{menu} <FiChevronDown className={`h-4 w-4 transition ${openMenu === menu ? 'rotate-180' : ''}`} /></button>{openMenu === menu && (<div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-foreground/10 bg-white p-2 shadow-xl dark:bg-neutral-900">{(menu === 'Services' ? SERVICE_LINKS : MORE_LINKS).map((item) => (<Link key={item.href + item.label} href={item.href} role="menuitem" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:hover:text-white">{item.label}</Link>))}</div>)}</div>))} {/* Desktop CTA + Theme Toggle */}
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           <ThemeToggle />
           <Link
