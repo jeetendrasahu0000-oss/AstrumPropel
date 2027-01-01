@@ -96,14 +96,14 @@ const PROJECT_IMAGES: Record<string, string> = { 'Digital Marketing': 'https://i
                 transition={{ duration: 0.28 }}
               >
                 <GlassCard className="group flex h-full flex-col p-6">
-                  {/* Abstract emerald tech header banner */}
+                  {/* Realistic project image banner */}
                   <div className="relative mb-5 flex h-40 items-end overflow-hidden rounded-xl border border-[#00D6A0]/20 bg-gradient-to-br from-[#003F35]/65 via-[#041512] to-[#020807] p-4">
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 opacity-35"
+                      className="absolute inset-0 bg-cover bg-center opacity-100 transition duration-500 group-hover:scale-105"
                       style={{
                         backgroundImage:
-                          'radial-gradient(circle at 80% 25%, rgba(0,214,160,0.45), transparent 55%)',
+                          `linear-gradient(to top, rgba(2,16,13,0.65), transparent 60%), url(${projectImage(project)})`,
                       }}
                     />
                     <div
