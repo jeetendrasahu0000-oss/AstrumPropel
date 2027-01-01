@@ -61,7 +61,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
         </div>
 
         {/* RIGHT COLUMN — Sticky Stacking Cards (silky smooth glide) */}
-        <p className="-mb-8 text-right text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-300/70 lg:hidden">Swipe →<span className="mt-2 flex justify-end gap-1.5" aria-hidden="true"><span className="h-1.5 w-6 rounded-full bg-emerald-400" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /></span></p><div className="-mx-5 flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:block lg:space-y-20 lg:overflow-visible lg:px-0 lg:pb-16 lg:col-span-8">
+        <p className="-mb-8 text-right text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-300/70 lg:hidden">Swipe →<span className="mt-2 flex justify-end gap-1.5" aria-hidden="true"><span className="h-1.5 w-6 rounded-full bg-emerald-400" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /></span></p><div className="flex min-w-0 flex-col gap-6 overflow-visible pb-4 lg:block lg:space-y-20 lg:pb-16 lg:col-span-8">
           {services.map((service, index) => {
             const imgSrc =
               service.imageUrl ||
@@ -75,7 +75,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
               <div
                 key={service.slug}
                 style={{ top: `${stickyTop}px`, zIndex: index + 1 }}
-                className="group relative w-[85%] shrink-0 snap-center will-change-transform transform-gpu sm:w-[70%] lg:w-auto lg:sticky"
+                className="group relative w-full max-w-full shrink-0 will-change-transform transform-gpu lg:w-auto lg:sticky"
               >
                 <Link
                   href={`/services/${service.slug}`}
