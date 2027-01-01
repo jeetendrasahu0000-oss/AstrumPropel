@@ -8,7 +8,7 @@ export function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
-      className="relative border-t border-white/10 bg-[#020807] py-24 sm:py-32"
+      className="relative border-t border-white/10 bg-[#020807] py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Clean Centered Editorial Header */}
@@ -27,7 +27,7 @@ export function WhyChooseUsSection() {
         </div>
 
         {/* Clean Crisp 3x2 Feature Cards (NO numbers, NO gray slab) */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid border-t border-white/10 sm:mt-14 sm:grid-cols-2 sm:gap-px sm:border sm:bg-white/10 lg:grid-cols-3">
           {WHY_CHOOSE_US.map((item, idx) => (
             <motion.div
               key={item.title}
@@ -35,13 +35,13 @@ export function WhyChooseUsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.05 }}
-              className="glass-panel group relative overflow-hidden rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#00D6A0]/50"
+              className="group relative grid grid-cols-[auto_1fr] gap-x-4 overflow-hidden border-b border-white/10 py-5 transition-colors duration-300 hover:bg-white/[0.03] sm:block sm:border-b-0 sm:bg-[#020807] sm:p-8"
             >
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#00D6A0]/15 text-[#00D6A0] transition-transform duration-300 group-hover:scale-110">
+              <div className="inline-flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-[#00D6A0]/15 text-[#00D6A0] transition-transform duration-300 group-hover:scale-110">
                 <ServiceIcon iconKey={item.iconKey} className="h-5 w-5" />
               </div>
 
-              <h3 className="font-display mt-6 text-xl font-semibold text-white transition group-hover:text-[#00D6A0]">
+              <h3 className="font-display self-center text-lg sm:mt-6 sm:text-xl font-semibold text-white transition group-hover:text-[#00D6A0]">
                 {item.title}
               </h3>
 
