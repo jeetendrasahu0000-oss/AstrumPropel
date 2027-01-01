@@ -22,9 +22,9 @@ export const SITE_CONFIG = {
     process.env.NEXT_PUBLIC_COMPANY_ADDRESS ||
     'Bengaluru (Electronic City) • Indore (Bhawarkua) • Delhi NCR (Noida, Gaur City Mall)',
   locations: [
-    'Electronic City, Bengaluru',
-    'Bhawarkua, Indore',
-    'Gaur City Mall, Noida (Delhi NCR)',
+    'Indore',
+    'Bengaluru',
+    'Bhopal (MP)',    'Chhatarpur (MP)',    'Noida',
   ],
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
   bingVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || '',
