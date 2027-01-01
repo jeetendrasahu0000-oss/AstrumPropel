@@ -8,13 +8,26 @@ Primary operations are in Bengaluru, Karnataka, with delivery teams in Noida and
 
 - [Homepage](https://astrumpropel.com/): Overview of Astrum Propel, services, projects, and contact options.
 - [About](https://astrumpropel.com/about): Company profile, mission, and capabilities.
-- [Services](https://astrumpropel.com/services): IT, electronics, PCB, robotics, AI, software, app, web, 3D printing, and digital marketing services.
+- [Services](https://astrumpropel.com/services): All services.
 - [Integrated Solutions](https://astrumpropel.com/solutions): End-to-end engineering and digital solutions.
 - [Projects](https://astrumpropel.com/projects): Selected project case studies and outcomes.
 - [Robotics and Electronics Store](https://astrumpropel.com/store): Robotics hardware, electronics, and components.
 - [Insights](https://astrumpropel.com/insights): Articles, insights, and engineering updates.
 - [FAQ](https://astrumpropel.com/faq): Frequently asked questions.
 - [Contact](https://astrumpropel.com/contact): Contact Astrum Propel for a consultation or quote.
+
+## Service Landing Pages
+
+- [Information Technology](https://astrumpropel.com/services/information-technology): IT services.
+- [Electronics and PCB Design](https://astrumpropel.com/services/electronics-pcb-design): Electronics and PCB design services.
+- [Robotics and Automation](https://astrumpropel.com/services/robotics-automation): Robotics and automation services.
+- [Artificial Intelligence](https://astrumpropel.com/services/artificial-intelligence): AI services.
+- [Software Development](https://astrumpropel.com/services/software-development): Software development services.
+- [App Development](https://astrumpropel.com/services/app-development): Mobile app development services.
+- [Web Development](https://astrumpropel.com/services/web-development): Web development services.
+- [3D Printing](https://astrumpropel.com/services/3d-printing): 3D printing services.
+- [Digital Marketing](https://astrumpropel.com/services/digital-marketing): Digital marketing services.
+- [Engineering College Project Support](https://astrumpropel.com/services/engineering-college-project-support): College project support.
 
 ## Official Profiles
 
