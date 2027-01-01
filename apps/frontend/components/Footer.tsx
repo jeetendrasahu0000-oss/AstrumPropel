@@ -17,15 +17,15 @@ const COMPANY_LINKS = [
 ];
 
 const SERVICE_LINKS = [
-  { label: 'IT Solutions', href: '/services/it-solutions' },
-  { label: 'Robotics & Automation', href: '/services/robotics' },
-  { label: 'PCB & Electronics', href: '/services/pcb-design' },
+  { label: 'IT Solutions', href: '/services/information-technology' },
+  { label: 'Robotics & Automation', href: '/services/robotics-automation' },
+  { label: 'PCB & Electronics', href: '/services/electronics-pcb-design' },
   { label: 'Artificial Intelligence', href: '/services/artificial-intelligence' },
   { label: 'Digital Marketing', href: '/services/digital-marketing' },
   { label: '3D Printing', href: '/services/3d-printing' },
   { label: 'App Development', href: '/services/app-development' },
   { label: 'Web Development', href: '/services/web-development' },
-  { label: 'Business Support', href: '/services/business-support' },
+  { label: 'Business Support', href: '/solutions' },
 ];
 
 const EXPLORE_LINKS = [
