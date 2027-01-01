@@ -13,18 +13,20 @@ export const SITE_CONFIG = {
   tagline: 'Engineering Tomorrow. Empowering Innovation.',
   description:
     'IT, Electronics, Robotics, Artificial Intelligence, Software Development and Digital Business Solutions.',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://astrumpropel.amplify.app').replace(/\/+$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://astrumpropel.com').replace(/\/+$/, ''),
   apiUrl: normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL),
   email: process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'contact@astrumpropel.com',
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE || '+91 62614 78315, +91 74151 45429',
   phones: ['+91 62614 78315', '+91 74151 45429'],
   address:
     process.env.NEXT_PUBLIC_COMPANY_ADDRESS ||
-    'Bengaluru (Electronic City) • Indore (Bhawarkua) • Delhi NCR (Noida, Gaur City Mall)',
+    'Indore (Bhawarkua) • Bengaluru (Electronic City) • Bhopal (MP) • Chhatarpur (MP) • Noida (Gaur City Mall, Delhi NCR)',
   locations: [
     'Indore',
     'Bengaluru',
-    'Bhopal (MP)',    'Chhatarpur (MP)',    'Noida',
+    'Bhopal (MP)',
+    'Chhatarpur (MP)',
+    'Noida',
   ],
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
   bingVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || '',
