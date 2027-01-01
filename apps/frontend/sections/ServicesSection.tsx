@@ -61,7 +61,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
         </div>
 
         {/* RIGHT COLUMN — Sticky Stacking Cards (silky smooth glide) */}
-        <p className="-mb-8 text-right text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-300/70 lg:hidden">Swipe →</p><div className="-mx-5 flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:block lg:space-y-20 lg:overflow-visible lg:px-0 lg:pb-16 lg:col-span-8">
+        <p className="-mb-8 text-right text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-300/70 lg:hidden">Swipe →<span className="mt-2 flex justify-end gap-1.5" aria-hidden="true"><span className="h-1.5 w-6 rounded-full bg-emerald-400" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /><span className="h-1.5 w-1.5 rounded-full bg-emerald-400/40" /></span></p><div className="-mx-5 flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:block lg:space-y-20 lg:overflow-visible lg:px-0 lg:pb-16 lg:col-span-8">
           {services.map((service, index) => {
             const imgSrc =
               service.imageUrl ||
@@ -87,14 +87,14 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
                       alt={`${service.title} — AstrumPropel`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 64vw"
-                      className="logo-dark object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
                     <Image
                       src={service.imageUrl || `/images/services-light/${service.slug}.jpg`}
                       alt={`${service.title} — AstrumPropel`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 64vw"
-                      className="logo-light object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
 
                     {/* Deep editorial gradient overlay */}
