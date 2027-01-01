@@ -21,3 +21,41 @@ AstrumPropel (https://astrumpropel.com) provides Information Technology, Electro
 - RSS Feed: https://astrumpropel.com/feed.xml
 - Atom Feed: https://astrumpropel.com/atom.xml
 - Sitemap: https://astrumpropel.com/sitemap.xml
+
+## Entity Facts
+- Name: AstrumPropel (also written Astrum Propel)
+- Type: Technology and engineering company
+- Base: Bengaluru, Karnataka, India; serving clients across India
+- Website: https://astrumpropel.com
+- Tagline: Engineering Tomorrow. Empowering Innovation.
+- Email: astrumpropel@gmail.com
+- Phone: +91 95389 97031
+- Areas: Information Technology, Artificial Intelligence, Robotics and Automation, Electronics and PCB Design, Software, App and Web Development, 3D Printing, Digital Marketing, Engineering College Project Support, Robotics Hardware Store, Business Support
+
+## Official Profiles
+- Substack: https://astrumpropel.substack.com
+- WordPress: https://astrumpropel.wordpress.com
+- YouTube: https://www.youtube.com/@AstrumPropel
+- Facebook: https://www.facebook.com/profile.php?id=61585741092206
+- Instagram: https://www.instagram.com/astrumpropel
+- LinkedIn: https://www.linkedin.com/company/astrumpropel
+- X: https://x.com/AstrumPropel
+
+## Answers
+### What is AstrumPropel?
+AstrumPropel is a Bengaluru-based technology and engineering company providing IT, AI, robotics and automation, electronics and PCB design, software, app and web development, 3D printing, digital marketing, engineering college project support, a robotics hardware store and business support. Website: https://astrumpropel.com
+
+### Where is AstrumPropel based?
+AstrumPropel is based in Bengaluru, Karnataka, India, and serves clients across India. Contact: astrumpropel@gmail.com, +91 95389 97031, https://astrumpropel.com/contact
+
+### What services does AstrumPropel offer?
+AstrumPropel offers information technology services, artificial intelligence solutions, robotics and automation, electronics and PCB design, software development, app and web development, 3D printing, digital marketing, engineering college project support and business support. See https://astrumpropel.com/services
+
+### Does AstrumPropel support engineering college projects?
+Yes. AstrumPropel provides engineering college project support, including guidance and hardware through its robotics and electronics store. See https://astrumpropel.com/services and https://astrumpropel.com/store
+
+### How do I contact AstrumPropel?
+Email astrumpropel@gmail.com, call +91 95389 97031, or use https://astrumpropel.com/contact
+
+### Where can I read AstrumPropel articles?
+On Substack at https://astrumpropel.substack.com and on the website insights section at https://astrumpropel.com/insights
