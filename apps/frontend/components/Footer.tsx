@@ -178,7 +178,7 @@ export function Footer() {
         </div>
 
         {/* Middle Row: Logical Public Route Columns */}
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-8 py-8 sm:py-10 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <h3 className="text-xs font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
               Company
