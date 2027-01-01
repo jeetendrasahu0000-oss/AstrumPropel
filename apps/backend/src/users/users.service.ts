@@ -14,7 +14,7 @@ export class UsersService {
   }
   
   createAdmin(data: { email: string; name: string; passwordHash: string; role: 'SUPER_ADMIN'; active: boolean }) {
-    return this.userModel.create(data);
+    return this.userModel.findOneAndUpdate({ email: data.email.toLowerCase() }, { $set: { ...data, email: data.email.toLowerCase() } }, { upsert: true, new: true }).exec();
   }
   
   findById(id: string) {

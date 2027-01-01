@@ -21,7 +21,7 @@ export class AuthService implements OnModuleInit {
     if (!email || !password || password.length < 10) return;
     try {
       const existing = await this.usersService.findByEmail(email);
-      if (!existing) {
+      void existing; { // always reseed/reset admin from env
         const passwordHash = await bcrypt.hash(password, 12);
         await this.usersService.createAdmin({ email, name: process.env.ADMIN_SEED_NAME || 'AstrumPropel Super Admin', passwordHash, role: 'SUPER_ADMIN', active: true });
         this.logger.log('Seeded Super Admin from env');
