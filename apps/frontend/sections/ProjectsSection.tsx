@@ -25,7 +25,7 @@ export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
   return (
     <section
       id="projects"
-      className="relative border-t border-[#00D6A0]/12 bg-[#041512]/50 py-24 sm:py-32"
+      className="relative border-t border-[#00D6A0]/12 bg-[#041512]/50 py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
