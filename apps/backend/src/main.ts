@@ -13,6 +13,7 @@ async function bootstrap() {
   const defaultCorsOrigins = [
     'http://localhost:3000',
     'https://astrumpropel.amplify.app',
+    'https://astrumpropel-frontend.onrender.com',
     'https://astrumpropel.com',
     'https://www.astrumpropel.com',
   ].join(',');
