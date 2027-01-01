@@ -16,7 +16,7 @@ export function WhyChooseUsSection() {
           <p className="text-xs font-semibold tracking-[0.24em] text-[#00D6A0] uppercase">
             Our Edge
           </p>
-          <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h2 className="why-choose-heading font-display mt-3 pb-1 text-3xl leading-[1.15] font-semibold tracking-tight text-white sm:text-5xl">
             Why Businesses Choose{' '}
             <span className="text-emerald-glow">AstrumPropel.</span>
           </h2>
@@ -27,7 +27,7 @@ export function WhyChooseUsSection() {
         </div>
 
         {/* Clean Crisp 3x2 Feature Cards (NO numbers, NO gray slab) */}
-        <div className="mt-10 grid border-t border-white/10 sm:mt-14 sm:grid-cols-2 sm:gap-px sm:border sm:bg-white/10 lg:grid-cols-3">
+        <div className="why-choose-grid mt-10 grid border-t border-white/10 sm:mt-14 sm:grid-cols-2 sm:gap-px sm:border sm:bg-white/10 lg:grid-cols-3">
           {WHY_CHOOSE_US.map((item, idx) => (
             <motion.div
               key={item.title}
