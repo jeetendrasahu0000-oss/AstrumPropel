@@ -12,7 +12,7 @@ Primary operations are in Bengaluru, Karnataka, with delivery teams in Noida and
 - [Integrated Solutions](https://astrumpropel.com/solutions): End-to-end engineering and digital solutions.
 - [Projects](https://astrumpropel.com/projects): Selected project case studies and outcomes.
 - [Robotics and Electronics Store](https://astrumpropel.com/store): Robotics hardware, electronics, and components.
-- [Insights](https://astrumpropel.com/insights): Articles, insights, and engineering updates.
+- [Blog](https://astrumpropel.com/blog): Articles, insights, and engineering updates.
 - [FAQ](https://astrumpropel.com/faq): Frequently asked questions.
 - [Contact](https://astrumpropel.com/contact): Contact Astrum Propel for a consultation or quote.
 
