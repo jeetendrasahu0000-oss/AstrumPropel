@@ -9,7 +9,7 @@ function normalizeApiUrl(rawUrl?: string): string {
 }
 
 export const SITE_CONFIG = {
-  name: 'AstrumPropel',
+  name: 'Astrum Propel',
   tagline: 'Engineering Tomorrow. Empowering Innovation.',
   description:
     'IT, Electronics, Robotics, Artificial Intelligence, Software Development and Digital Business Solutions.',
