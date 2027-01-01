@@ -31,10 +31,10 @@ export const SITE_CONFIG = {
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
   bingVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || '',
   socials: {
-    instagram: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || '',
-    linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || '',
-    facebook: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || '',
-    youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || '',
+    instagram: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || 'https://www.instagram.com/astrum.propel/',
+    linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/company/astrum-propel/',
+    facebook: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || 'https://www.facebook.com/profile.php?id=61585741092206',
+    youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || 'https://www.youtube.com/@AstrumPropel',
   },
 };
 
