@@ -1,8 +1,8 @@
 # Astrum Propel
 
-> Engineering Tomorrow. Empowering Innovation. Astrum Propel provides Information Technology, Electronics and PCB Design, Robotics and Automation, Artificial Intelligence, Software, App and Web Development, 3D Printing, Digital Marketing, Engineering College Project Support, Robotics Hardware Store, and Business Support.
+> Engineering Tomorrow. Empowering Innovation. Astrum Propel is a Bengaluru-based technology and engineering company serving India, providing Information Technology, Electronics and PCB Design, Robotics and Automation, Artificial Intelligence, Software, App and Web Development, 3D Printing, Digital Marketing, Engineering College Project Support, a Robotics Hardware Store, and Business Support.
 
-Astrum Propel is based in Bhopal, Madhya Pradesh, India, and serves startups, MSMEs, institutions, and enterprises.
+Primary operations are in Bengaluru, Karnataka, with delivery teams in Noida and Bhopal, and on-site support in New Delhi and Noida. Astrum Propel serves startups, MSMEs, institutions, and enterprises.
 
 ## Key Public Sections
 
@@ -12,22 +12,25 @@ Astrum Propel is based in Bhopal, Madhya Pradesh, India, and serves startups, MS
 - [Integrated Solutions](https://astrumpropel.com/solutions): End-to-end engineering and digital solutions.
 - [Projects](https://astrumpropel.com/projects): Selected project case studies and outcomes.
 - [Robotics and Electronics Store](https://astrumpropel.com/store): Robotics hardware, electronics, and components.
-- [Blog](https://astrumpropel.com/blog): Articles, insights, and engineering updates.
+- [Insights](https://astrumpropel.com/insights): Articles, insights, and engineering updates.
 - [FAQ](https://astrumpropel.com/faq): Frequently asked questions.
 - [Contact](https://astrumpropel.com/contact): Contact Astrum Propel for a consultation or quote.
+
+## Official Profiles
+
+- [Substack](https://astrumpropel.substack.com/): Astrum Propel articles on Substack.
+- [WordPress](https://astrumpropelcom.wordpress.com/): Astrum Propel articles on WordPress.
 
 ## Entity Facts
 
 - Official name: Astrum Propel
 - Website: [astrumpropel.com](https://astrumpropel.com/)
-- Location: Bhopal, Madhya Pradesh, India
-- Email: [astrumpropel@gmail.com](mailto:astrumpropel@gmail.com)
-- Phone: [+91 62614 78315](tel:+916261478315)
-- Alternate phone: [+91 74151 45429](tel:+917415145429)
+- Headquarters: Bengaluru, Karnataka, India
+- Delivery locations: Bengaluru, Noida, Bhopal
+- On-site support: New Delhi, Noida
+- Email: [contact@astrumpropel.com](mailto:contact@astrumpropel.com)
+- Phone: [+91 79990 97172](tel:+917999097172)
 
 ## Optional
 
-- [How We Work](https://astrumpropel.com/how-we-work): Delivery process and engagement model.
-- [Knowledge Base](https://astrumpropel.com/knowledge-base): Guides and technical resources.
-- [Careers](https://astrumpropel.com/careers): Careers at Astrum Propel.
 - [Sitemap](https://astrumpropel.com/sitemap.xml): XML sitemap of public pages.
