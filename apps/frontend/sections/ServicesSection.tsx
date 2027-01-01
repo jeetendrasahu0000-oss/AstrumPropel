@@ -15,7 +15,7 @@ const SERVICE_IMAGE_FALLBACKS: Record<string, string> = {
   '3d-printing': '/images/services/3d-printing.jpg',
   'app-development': '/images/services/app-development.png',
   'web-development': '/images/services/web-development.png',
-  'business-support': '/images/services/business-support.png',
+  'business-support': '/images/services/business-support.png', 'robotics-automation': '/images/services/robotics.png', 'pcb-electronics': '/images/services/pcb-design.png', 'software-development': '/images/services/web-development.png', 'digital-business-solutions': '/images/services/business-support.png', 'seo-services': '/images/services/seo-services.png',
 };
 
 export function ServicesSection({ services }: { services: ServiceItem[] }) {
