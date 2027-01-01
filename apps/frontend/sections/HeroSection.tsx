@@ -4,19 +4,22 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiChevronDown } from 'react-icons/fi';
 import { ParticleWordmark } from '@/components/ParticleWordmark';
+import { LiquidRippleCanvas } from '@/components/LiquidRippleCanvas';
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[82svh] flex-col overflow-hidden bg-[#020807] pt-[65px] text-white sm:min-h-[90vh]">
-      {/* Subtle deep emerald & cool sapphire-blue ambient glow */}
+    <section className="relative flex min-h-[82svh] flex-col overflow-hidden bg-[#020807] pt-[76px] text-white sm:min-h-[90vh] sm:pt-[84px]">
+      {/* Pure emerald atmospheric ambient glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 68% 48% at 50% 40%, rgba(16,185,129,0.16), transparent 66%), radial-gradient(ellipse 52% 40% at 50% 38%, rgba(59,130,246,0.10), transparent 70%)',
+            'radial-gradient(ellipse 68% 48% at 50% 40%, rgba(0,214,160,0.14), transparent 68%)',
         }}
       />
+      {/* Free interactive liquid ripple simulation */}
+      <LiquidRippleCanvas />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#020807]"
