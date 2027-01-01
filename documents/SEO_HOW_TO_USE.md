@@ -24,7 +24,7 @@ This beginner-friendly guide explains how to manage, monitor, and improve Search
 
 ## 2. Admin Dashboard SEO Guide (`/admin`)
 
-1. Sign in at `https://astrumpropel.com/admin` (locally: `http://localhost:3000/admin`).
+1. Sign in at `https://astrumpropel.com/admin`.
 2. **Global Verification & Site Settings:** Open **Theme & SEO** in the sidebar:
    - Enter your **Google Search Console Verification Code**.
    - Enter your **Bing Verification Code**.

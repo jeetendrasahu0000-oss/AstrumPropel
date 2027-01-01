@@ -68,6 +68,12 @@ import {
   EmailLog,
   EmailLogSchema,
 } from './schemas/email.schema';
+import {
+  ProductOrderInquiry,
+  ProductOrderInquirySchema,
+  StoreProduct,
+  StoreProductSchema,
+} from './schemas/store.schema';
 
 const MODELS = [
   { name: AdminUser.name, schema: AdminUserSchema },
@@ -103,6 +109,8 @@ const MODELS = [
   { name: BackupRecord.name, schema: BackupRecordSchema },
   { name: EmailLog.name, schema: EmailLogSchema },
   { name: EmailCampaign.name, schema: EmailCampaignSchema },
+  { name: StoreProduct.name, schema: StoreProductSchema },
+  { name: ProductOrderInquiry.name, schema: ProductOrderInquirySchema },
 ];
 
 @Global()

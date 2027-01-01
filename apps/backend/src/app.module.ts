@@ -18,6 +18,7 @@ import { CmsModule } from './cms/cms.module';
 import { EnterpriseModule } from './enterprise/enterprise.module';
 import { EmailModule } from './email/email.module';
 import { AnalyticsModule } from './analytics/analytics.module';
+import { StoreModule } from './store/store.module';
 import { HealthController } from './health.controller';
 
 @Module({
@@ -59,6 +60,7 @@ import { HealthController } from './health.controller';
     NewsletterModule,
     AdminModule,
     ApiTxtModule,
+    StoreModule,
   ],
   controllers: [HealthController],
 })

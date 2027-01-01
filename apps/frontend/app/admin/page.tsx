@@ -31,11 +31,13 @@ import {
   FiExternalLink,
   FiGlobe,
   FiBarChart2,
+  FiShoppingBag,
 } from 'react-icons/fi';
 import { SITE_CONFIG } from '@/lib/seo';
 import { ActionMenu } from '@/components/admin/ActionMenu';
 import { ConfirmModal } from '@/components/admin/ConfirmModal';
 import { AnalyticsPanel } from '@/components/admin/AnalyticsPanel';
+import { StoreManagerPanel } from '@/components/admin/StoreManagerPanel';
 
 const TiptapEditor = dynamic(
   () => import('@/components/TiptapEditor').then((m) => m.TiptapEditor),
@@ -48,6 +50,7 @@ type Tab =
   | 'blog'
   | 'services'
   | 'projects'
+  | 'store'
   | 'inquiries'
   | 'media'
   | 'pages'
@@ -95,7 +98,13 @@ const SIDEBAR_GROUPS: Array<{
       { id: 'pages', label: 'CMS Pages', icon: FiGlobe },
     ],
   },
-  { heading: 'Business', items: [{ id: 'inquiries', label: 'Inquiries', icon: FiInbox }] },
+  {
+    heading: 'Business',
+    items: [
+      { id: 'inquiries', label: 'Inquiries', icon: FiInbox },
+      { id: 'store', label: 'Store & Orders', icon: FiShoppingBag },
+    ],
+  },
   { heading: 'Media', items: [{ id: 'media', label: 'Cloudinary Media', icon: FiImage }] },
   {
     heading: 'System',
@@ -814,6 +823,7 @@ export default function AdminPage() {
     blog: 'Blog Management',
     services: 'Services Management',
     projects: 'Projects Management',
+    store: 'Store & College Projects',
     inquiries: 'Inquiry Management',
     media: 'Cloudinary Media Library',
     pages: 'CMS Pages',
@@ -1097,6 +1107,7 @@ export default function AdminPage() {
 
           {/* ANALYTICS */}
           {tab === 'analytics' && <AnalyticsPanel token={token} />}
+          {tab === 'store' && <StoreManagerPanel token={token} />}
 
           {/* OVERVIEW */}
           {tab === 'overview' && (

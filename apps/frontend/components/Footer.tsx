@@ -32,6 +32,8 @@ const EXPLORE_LINKS = [
   { label: 'All Services', href: '/services' },
   { label: 'Integrated Solutions', href: '/solutions' },
   { label: 'Projects Portfolio', href: '/projects' },
+  { label: 'Robotics Store', href: '/store' },
+  { label: 'College Projects', href: '/college-projects' },
   { label: 'Customer Portal', href: '/portal' },
 ];
 

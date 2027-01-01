@@ -1,6 +1,6 @@
 # Admin Dashboard Guide — AstrumPropel CMS
 
-URL: `http://localhost:3000/admin` (production: `https://astrumpropel.com/admin`)
+URL: `https://astrumpropel.com/admin`
 
 Sign in with the account seeded via `ADMIN_SEED_EMAIL` and `ADMIN_SEED_PASSWORD` (`npm run db:seed`).
 

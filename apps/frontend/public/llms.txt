@@ -2,7 +2,7 @@
 
 > Engineering Tomorrow. Empowering Innovation.
 
-AstrumPropel (https://astrumpropel.com) provides Information Technology, Electronics & PCB Design, Robotics & Automation, Artificial Intelligence, Software Development, App & Web Development, 3D Printing, Digital Marketing, and Business Support.
+AstrumPropel (https://astrumpropel.com) provides Information Technology, Electronics & PCB Design, Robotics & Automation, Artificial Intelligence, Software Development, App & Web Development, 3D Printing, Digital Marketing, Engineering College Project Support, Robotics Hardware Store, and Business Support.
 
 ## Key Public Sections
 - Homepage: https://astrumpropel.com/
@@ -10,7 +10,14 @@ AstrumPropel (https://astrumpropel.com) provides Information Technology, Electro
 - Services: https://astrumpropel.com/services
 - Integrated Solutions: https://astrumpropel.com/solutions
 - Projects: https://astrumpropel.com/projects
+- Robotics & Electronics Store: https://astrumpropel.com/store
+- Engineering College Project Support: https://astrumpropel.com/college-projects
+- How We Work: https://astrumpropel.com/how-we-work
 - Blog: https://astrumpropel.com/blog
+- Knowledge Base: https://astrumpropel.com/knowledge-base
+- FAQ: https://astrumpropel.com/faq
+- Careers: https://astrumpropel.com/careers
 - Contact: https://astrumpropel.com/contact
 - RSS Feed: https://astrumpropel.com/feed.xml
+- Atom Feed: https://astrumpropel.com/atom.xml
 - Sitemap: https://astrumpropel.com/sitemap.xml

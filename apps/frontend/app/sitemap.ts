@@ -12,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/services',
     '/solutions',
     '/projects',
+    '/store',
+    '/college-projects',
     '/how-we-work',
     '/blog',
     '/knowledge-base',
@@ -34,14 +36,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogPosts: Array<{ slug: string; updatedAt?: string; publishedAt?: string }> = [];
   let categories: Array<{ slug: string }> = [];
   let pages: Array<{ slug: string; updatedAt?: string }> = [];
+  let storeProducts: Array<{ slug: string; updatedAt?: string }> = [];
 
   try {
-    const [svcRes, prjRes, blogRes, catRes, pagesRes] = await Promise.allSettled([
+    const [svcRes, prjRes, blogRes, catRes, pagesRes, storeRes] = await Promise.allSettled([
       fetch(`${SITE_CONFIG.apiUrl}/services`, { next: { revalidate: 300 } }),
       fetch(`${SITE_CONFIG.apiUrl}/projects`, { next: { revalidate: 300 } }),
       fetch(`${SITE_CONFIG.apiUrl}/blog?limit=100`, { next: { revalidate: 300 } }),
       fetch(`${SITE_CONFIG.apiUrl}/blog/categories`, { next: { revalidate: 300 } }),
       fetch(`${SITE_CONFIG.apiUrl}/cms/pages`, { next: { revalidate: 300 } }),
+      fetch(`${SITE_CONFIG.apiUrl}/store/products`, { next: { revalidate: 300 } }),
     ]);
 
     if (svcRes.status === 'fulfilled' && svcRes.value.ok) {
@@ -63,6 +67,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (pagesRes.status === 'fulfilled' && pagesRes.value.ok) {
       const json = await pagesRes.value.json();
       if (Array.isArray(json.data)) pages = json.data;
+    }
+    if (storeRes.status === 'fulfilled' && storeRes.value.ok) {
+      const json = await storeRes.value.json();
+      if (Array.isArray(json.data)) storeProducts = json.data;
     }
   } catch {
     // Graceful fallback when backend is unreachable during static build
@@ -103,6 +111,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const storeProductRoutes: MetadataRoute.Sitemap = storeProducts.map((item) => ({
+    url: `${baseUrl}/store?product=${encodeURIComponent(item.slug)}`,
+    lastModified: item.updatedAt ? new Date(item.updatedAt) : now,
+    changeFrequency: 'weekly',
+    priority: 0.75,
+  }));
+
   return [
     ...staticRoutes,
     ...serviceRoutes,
@@ -110,5 +125,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogRoutes,
     ...categoryRoutes,
     ...customPageRoutes,
+    ...storeProductRoutes,
   ];
 }
