@@ -5,7 +5,7 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T | null>
   try {
     const res = await fetch(`${SITE_CONFIG.apiUrl}${path}`, {
       ...init,
-      next: init?.next ?? { revalidate: 60 },
+      next: init?.next ?? { revalidate: 3600 }, signal: init?.signal ?? AbortSignal.timeout(3000),
       headers: {
         'Content-Type': 'application/json',
         ...(init?.headers || {}),
