@@ -127,3 +127,9 @@ export function buildBreadcrumbJsonLd(items: Array<{ name: string; url: string }
     })),
   };
 }
+
+// GEO/AEO entity profiles: included in Organization sameAs via Object.values(SITE_CONFIG.socials).
+Object.assign(SITE_CONFIG.socials, {
+  substack: 'https://astrumpropel.substack.com',
+  wordpress: 'https://astrumpropel.wordpress.com',
+});
