@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/knowledge-base',
     '/faq',
     '/careers',
-    '/portal',
+    
     '/contact',
     '/terms-and-conditions',
     '/privacy-policy',
