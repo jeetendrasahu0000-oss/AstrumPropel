@@ -1334,7 +1334,7 @@ export default function AdminPage() {
                           <div className="flex items-center gap-3">
                             <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-[#041512]">
                               <Image
-                                src={String(s.imageUrl || `/images/services/${String(s.slug)}.jpg`)}
+                                src={String(s.imageUrl || `/images/services/${String(s.slug)}.${String(s.slug) === '3d-printing' ? 'jpg' : 'png'}`)}
                                 alt={String(s.title)}
                                 fill
                                 sizes="64px"

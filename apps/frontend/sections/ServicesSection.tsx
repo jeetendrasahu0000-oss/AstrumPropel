@@ -7,15 +7,15 @@ import { ServiceIcon } from '@/components/ServiceIcon';
 import { ServiceItem } from '@/lib/data';
 
 const SERVICE_IMAGE_FALLBACKS: Record<string, string> = {
-  'it-solutions': '/images/services/it-solutions.jpg',
-  robotics: '/images/services/robotics.jpg',
-  'pcb-design': '/images/services/pcb-design.jpg',
-  'artificial-intelligence': '/images/services/artificial-intelligence.jpg',
-  'digital-marketing': '/images/services/digital-marketing.jpg',
+  'it-solutions': '/images/services/it-solutions.png',
+  robotics: '/images/services/robotics.png',
+  'pcb-design': '/images/services/pcb-design.png',
+  'artificial-intelligence': '/images/services/artificial-intelligence.png',
+  'digital-marketing': '/images/services/digital-marketing.png',
   '3d-printing': '/images/services/3d-printing.jpg',
-  'app-development': '/images/services/app-development.jpg',
-  'web-development': '/images/services/web-development.jpg',
-  'business-support': '/images/services/business-support.jpg',
+  'app-development': '/images/services/app-development.png',
+  'web-development': '/images/services/web-development.png',
+  'business-support': '/images/services/business-support.png',
 };
 
 export function ServicesSection({ services }: { services: ServiceItem[] }) {
@@ -66,7 +66,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
             const imgSrc =
               service.imageUrl ||
               SERVICE_IMAGE_FALLBACKS[service.slug] ||
-              '/images/services/it-solutions.jpg';
+              '/images/services/it-solutions.png';
 
             // Staggered sticky top offset for effortless layered stacking
             const stickyTop = 94 + Math.min(index, 5) * 12;
@@ -90,7 +90,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
                       className="object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
                     <Image
-                      src={service.imageUrl || `/images/services-light/${service.slug}.jpg`}
+                      src={service.imageUrl || `/images/services-light/${service.slug}.${service.slug === '3d-printing' ? 'jpg' : 'png'}`}
                       alt={`${service.title} — AstrumPropel`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 64vw"

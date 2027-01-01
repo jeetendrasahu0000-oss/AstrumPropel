@@ -7,15 +7,15 @@ import { SITE_CONFIG } from '@/lib/seo';
 
 function blogFallbackImage(slug?: string, light = false): string {
   const folder = light ? 'services-light' : 'services';
-  if (!slug) return `/images/${folder}/artificial-intelligence.jpg`;
-  if (slug.includes('robot')) return `/images/${folder}/robotics.jpg`;
-  if (slug.includes('pcb') || slug.includes('electron')) return `/images/${folder}/pcb-design.jpg`;
-  if (slug.includes('web')) return `/images/${folder}/web-development.jpg`;
-  if (slug.includes('app')) return `/images/${folder}/app-development.jpg`;
+  if (!slug) return `/images/${folder}/artificial-intelligence.png`;
+  if (slug.includes('robot')) return `/images/${folder}/robotics.png`;
+  if (slug.includes('pcb') || slug.includes('electron')) return `/images/${folder}/pcb-design.png`;
+  if (slug.includes('web')) return `/images/${folder}/web-development.png`;
+  if (slug.includes('app')) return `/images/${folder}/app-development.png`;
   if (slug.includes('3d')) return `/images/${folder}/3d-printing.jpg`;
-  if (slug.includes('market') || slug.includes('seo')) return `/images/${folder}/digital-marketing.jpg`;
-  if (slug.includes('business') || slug.includes('auto')) return `/images/${folder}/business-support.jpg`;
-  return `/images/${folder}/artificial-intelligence.jpg`;
+  if (slug.includes('market') || slug.includes('seo')) return `/images/${folder}/digital-marketing.png`;
+  if (slug.includes('business') || slug.includes('auto')) return `/images/${folder}/business-support.png`;
+  return `/images/${folder}/artificial-intelligence.png`;
 }
 
 export const metadata: Metadata = {

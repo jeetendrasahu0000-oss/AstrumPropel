@@ -105,7 +105,7 @@ export default async function ServiceDetailPage({
           <div className="mt-10 glass-panel relative overflow-hidden rounded-[2rem] p-3">
             <div className="relative aspect-[16/9] max-h-[420px] w-full overflow-hidden rounded-[1.5rem] bg-[#041512]">
               <Image
-                src={service.imageUrl || `/images/services/${service.slug}.jpg`}
+                src={service.imageUrl || `/images/services/${service.slug}.${service.slug === '3d-printing' ? 'jpg' : 'png'}`}
                 alt={`${service.title} — AstrumPropel`}
                 fill
                 priority
@@ -113,7 +113,7 @@ export default async function ServiceDetailPage({
                 className="logo-dark object-cover object-center"
               />
               <Image
-                src={service.imageUrl || `/images/services-light/${service.slug}.jpg`}
+                src={service.imageUrl || `/images/services-light/${service.slug}.${service.slug === '3d-printing' ? 'jpg' : 'png'}`}
                 alt={`${service.title} — AstrumPropel`}
                 fill
                 priority
