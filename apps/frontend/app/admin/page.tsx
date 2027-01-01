@@ -32,12 +32,14 @@ import {
   FiGlobe,
   FiBarChart2,
   FiShoppingBag,
+  FiMessageSquare,
 } from 'react-icons/fi';
 import { SITE_CONFIG } from '@/lib/seo';
 import { ActionMenu } from '@/components/admin/ActionMenu';
 import { ConfirmModal } from '@/components/admin/ConfirmModal';
 import { AnalyticsPanel } from '@/components/admin/AnalyticsPanel';
 import { StoreManagerPanel } from '@/components/admin/StoreManagerPanel';
+import { CommentsManagerPanel } from '@/components/admin/CommentsManagerPanel';
 
 const TiptapEditor = dynamic(
   () => import('@/components/TiptapEditor').then((m) => m.TiptapEditor),
@@ -48,6 +50,7 @@ type Tab =
   | 'overview'
   | 'analytics'
   | 'blog'
+  | 'comments'
   | 'services'
   | 'projects'
   | 'store'
@@ -93,6 +96,7 @@ const SIDEBAR_GROUPS: Array<{
     heading: 'Content Management',
     items: [
       { id: 'blog', label: 'Blog Posts', icon: FiFileText },
+      { id: 'comments', label: 'Comments', icon: FiMessageSquare },
       { id: 'services', label: 'Services', icon: FiLayers },
       { id: 'projects', label: 'Projects', icon: FiFolder },
       { id: 'pages', label: 'CMS Pages', icon: FiGlobe },
@@ -820,6 +824,7 @@ export default function AdminPage() {
     overview: 'Dashboard Overview',
     analytics: 'Advanced Analytics',
     blog: 'Blog Management',
+    comments: 'Blog Comments Moderation',
     services: 'Services Management',
     projects: 'Projects Management',
     store: 'Store & College Projects',
@@ -1106,6 +1111,7 @@ export default function AdminPage() {
 
           {/* ANALYTICS */}
           {tab === 'analytics' && <AnalyticsPanel token={token} />}
+          {tab === 'comments' && <CommentsManagerPanel token={token} />}
           {tab === 'store' && <StoreManagerPanel token={token} />}
 
           {/* OVERVIEW */}

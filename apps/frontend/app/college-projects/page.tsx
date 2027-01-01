@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FiCpu, FiCode, FiFileText, FiTool } from 'react-icons/fi';
 import { CollegeProjectForm } from '@/components/CollegeProjectForm';
+import { SITE_CONFIG, buildBreadcrumbJsonLd, buildServiceJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Engineering College Project Support',
@@ -34,8 +35,26 @@ const HIGHLIGHTS = [
 ];
 
 export default function CollegeProjectsPage() {
+  const serviceJsonLd = buildServiceJsonLd(
+    'Engineering College Project Support',
+    'End-to-end B.Tech, M.Tech, and Diploma capstone project support in Robotics, IoT, PCB Design, AI/ML, 3D Printing, and Software Development.',
+    'college-projects',
+  );
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'College Projects', url: `${SITE_CONFIG.url}/college-projects` },
+  ]);
+
   return (
     <section className="min-h-screen bg-[#020807] pt-28 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
           <p className="text-[11px] font-semibold tracking-[0.26em] text-[#00D6A0] uppercase">

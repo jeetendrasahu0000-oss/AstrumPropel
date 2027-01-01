@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FiArrowLeft } from 'react-icons/fi';
 import { getProjectBySlug, getProjects } from '@/lib/api';
+import { SITE_CONFIG, buildBreadcrumbJsonLd } from '@/lib/seo';
 import { GlassCard } from '@/components/GlassCard';
 import { ContactSection } from '@/sections/ContactSection';
 
@@ -36,8 +37,18 @@ export default async function ProjectDetailPage({
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'Projects', url: `${SITE_CONFIG.url}/projects` },
+    { name: project.title, url: `${SITE_CONFIG.url}/projects/${project.slug}` },
+  ]);
+
   return (
     <div className="pt-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="relative bg-[#020807] pb-20">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <Link

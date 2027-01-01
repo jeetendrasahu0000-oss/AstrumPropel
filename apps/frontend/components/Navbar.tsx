@@ -1,163 +1,544 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
+import {
+  FiArrowRight,
+  FiBookOpen,
+  FiBox,
+  FiBriefcase,
+  FiChevronDown,
+  FiCode,
+  FiCpu,
+  FiFolder,
+  FiGrid,
+  FiHelpCircle,
+  FiLayers,
+  FiMenu,
+  FiMonitor,
+  FiPenTool,
+  FiSearch,
+  FiShoppingBag,
+  FiTrendingUp,
+  FiUser,
+  FiX,
+} from 'react-icons/fi';
+import { RiRobot2Line } from 'react-icons/ri';
+import { HiOutlineAcademicCap } from 'react-icons/hi2';
+import type { IconType } from 'react-icons';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
-const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/services', label: 'Services' },
-  { href: '/solutions', label: 'Solutions' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/how-we-work', label: 'How We Work' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact' },
+interface DropdownItem {
+  label: string;
+  href: string;
+  icon: IconType;
+  description: string;
+}
+
+const SERVICE_LINKS: DropdownItem[] = [
+  {
+    label: 'All Services',
+    href: '/services',
+    icon: FiGrid,
+    description: 'Explore our full capability suite',
+  },
+  {
+    label: 'IT Solutions',
+    href: '/services/it-solutions',
+    icon: FiMonitor,
+    description: 'Cloud, infrastructure & consulting',
+  },
+  {
+    label: 'Robotics & Automation',
+    href: '/services/robotics',
+    icon: RiRobot2Line,
+    description: 'Industrial bots, IoT & prototypes',
+  },
+  {
+    label: 'PCB & Electronics',
+    href: '/services/pcb-design',
+    icon: FiCpu,
+    description: 'Circuit design & embedded boards',
+  },
+  {
+    label: 'Artificial Intelligence',
+    href: '/services/artificial-intelligence',
+    icon: FiLayers,
+    description: 'ML models, vision & automation',
+  },
+  {
+    label: 'Digital Marketing',
+    href: '/services/digital-marketing',
+    icon: FiTrendingUp,
+    description: 'SEO, ads, branding & growth',
+  },
+  {
+    label: 'SEO Services',
+    href: '/services/seo-services',
+    icon: FiSearch,
+    description: 'Technical, local & organic SEO',
+  },
+  {
+    label: '3D Printing',
+    href: '/services/3d-printing',
+    icon: FiBox,
+    description: 'CAD modeling & rapid prototyping',
+  },
+  {
+    label: 'App & Web Development',
+    href: '/services/web-development',
+    icon: FiCode,
+    description: 'Web apps, SaaS & mobile builds',
+  },
+  {
+    label: 'Business Support',
+    href: '/services/business-support',
+    icon: FiBriefcase,
+    description: 'Startup & digital transformation',
+  },
 ];
 
-const SERVICE_LINKS = [{label:'All Services',href:'/services'},{label:'IT Solutions',href:'/services/it-solutions'},{label:'Robotics & Automation',href:'/services/robotics-automation'},{label:'PCB & Electronics',href:'/services/electronics-pcb-design'},{label:'Artificial Intelligence',href:'/services/artificial-intelligence'},{label:'Digital Marketing',href:'/services/digital-marketing'},{label:'3D Printing',href:'/services/3d-printing'},{label:'App Development',href:'/services/app-development'},{label:'Web Development',href:'/services/web-development'},{label:'Business Support',href:'/solutions'}]; const MORE_LINKS = [{label:'Integrated Solutions',href:'/solutions'},{label:'Projects Portfolio',href:'/projects'},{label:'Robotics Store',href:'/store'},{label:'College Projects',href:'/college-projects'},{label:'Customer Portal',href:'/portal'},{label:'Blog & Insights',href:'/blog'},{label:'Knowledge Base',href:'/knowledge-base'},{label:'FAQ',href:'/faq'},{label:'RSS Feed',href:'/feed.xml'},{label:'Atom Feed',href:'/atom.xml'}]; export function Navbar() { const [openMenu, setOpenMenu] = useState<string | null>(null);
+const EXPLORE_LINKS: DropdownItem[] = [
+  {
+    label: 'Integrated Solutions',
+    href: '/solutions',
+    icon: FiLayers,
+    description: 'End-to-end engineering stacks',
+  },
+  {
+    label: 'Projects Portfolio',
+    href: '/projects',
+    icon: FiFolder,
+    description: 'Case studies & live builds',
+  },
+  {
+    label: 'Robotics Store',
+    href: '/store',
+    icon: FiShoppingBag,
+    description: 'Kits, PCBs & custom hardware',
+  },
+  {
+    label: 'College Projects',
+    href: '/college-projects',
+    icon: HiOutlineAcademicCap,
+    description: 'B.Tech, M.Tech & Diploma support',
+  },
+  {
+    label: 'Blog & Insights',
+    href: '/blog',
+    icon: FiPenTool,
+    description: 'Guides, updates & research',
+  },
+  {
+    label: 'Knowledge Base',
+    href: '/knowledge-base',
+    icon: FiBookOpen,
+    description: 'Docs & technical answers',
+  },
+  {
+    label: 'FAQ',
+    href: '/faq',
+    icon: FiHelpCircle,
+    description: 'Common questions answered',
+  },
+  {
+    label: 'Customer Portal',
+    href: '/portal',
+    icon: FiUser,
+    description: 'Tickets, status & appointments',
+  },
+];
+
+type DropdownKey = 'services' | 'explore' | null;
+
+export function Navbar() {
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [openMenu, setOpenMenu] = useState<DropdownKey>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileAccordion, setMobileAccordion] = useState<DropdownKey>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
+    setOpenMenu(null);
     setMobileOpen(false);
+    setMobileAccordion(null);
   }, [pathname]);
+
+  useEffect(() => {
+    const onPointerDown = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 
+  const isExploreActive = EXPLORE_LINKS.some((item) => isActive(item.href));
+
   return (
     <header
-      className={`fixed top-3 right-3 left-3 sm:top-4 sm:right-5 sm:left-5 z-50 rounded-full border border-white/30 bg-[linear-gradient(135deg,rgba(255,255,255,0.32),rgba(255,255,255,0.10)_42%,rgba(0,214,160,0.16)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-1px_0_rgba(255,255,255,0.14),inset_1px_0_0_rgba(255,255,255,0.18),0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-500 ${
-        scrolled ? 'bg-[linear-gradient(135deg,rgba(255,255,255,0.42),rgba(255,255,255,0.14)_42%,rgba(0,214,160,0.22)_100%)]' : ''
+      ref={headerRef}
+      className={`fixed top-0 right-0 left-0 z-50 h-[76px] border-b transition-all duration-300 sm:h-[84px] ${
+        scrolled
+          ? 'border-slate-200/80 bg-white/95 shadow-[0_10px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl'
+          : 'border-slate-200/60 bg-white/95 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-[65px] max-w-7xl items-center justify-between px-5 sm:px-8">
-        {/* Brand Logo */}
-        <Link href="/" className="group flex shrink-0 items-center gap-2.5 focus:outline-none">
-          <div className="relative h-8 w-8 overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-105">
-            <Image
-              src="/images/astrumpropel-logo.png"
-              alt="AstrumPropel Logo"
-              fill
-              sizes="32px"
-              className="logo-dark object-contain"
-              priority
-            />
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* AstrumPropel Logo */}
+        <Link
+          href="/"
+          aria-label="AstrumPropel Home"
+          className="group flex shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 rounded-lg"
+        >
+          <div className="relative h-9 w-9 overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-105">
             <Image
               src="/images/astrumpropel-logo-green.png"
               alt="AstrumPropel Logo"
               fill
-              sizes="32px"
-              className="logo-light object-contain"
+              sizes="36px"
+              className="object-contain"
               priority
             />
           </div>
-          <span className="font-display text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
-            Astrum<span className="text-[#00D6A0]">Propel</span>
+          <span className="font-display text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+            Astrum<span className="text-blue-600">Propel</span>
           </span>
         </Link>
 
-        {/* Desktop Nav — Clean Borderless */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden h-[42px] items-center gap-0.5 px-1.5 lg:flex"
-        >
-          {NAV_LINKS.map((link) => {
-            const active = isActive(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-                  active ? 'text-emerald-700 dark:text-white' : 'text-neutral-600 hover:text-neutral-950 dark:text-[#A5B8B1] dark:hover:text-white'
+        {/* Desktop Navigation */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <Link
+            href="/"
+            className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+              isActive('/')
+                ? 'bg-blue-50 text-blue-600'
+                : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+            }`}
+          >
+            Home
+          </Link>
+
+          <Link
+            href="/about"
+            className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+              isActive('/about')
+                ? 'bg-blue-50 text-blue-600'
+                : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+            }`}
+          >
+            About
+          </Link>
+
+          {/* Services Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenMenu('services')}
+            onMouseLeave={() => setOpenMenu(null)}
+          >
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={openMenu === 'services'}
+              onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                isActive('/services') || openMenu === 'services'
+                  ? 'bg-blue-50 text-blue-600'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+              }`}
+            >
+              <span>Services</span>
+              <FiChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  openMenu === 'services' ? 'rotate-180 text-blue-600' : ''
                 }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="activeNavPill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 rounded-full border border-[#00D6A0]/35 bg-[#003F35]/60"
-                  />
-                )}
-                <span className="relative z-10">{link.label}</span>
-              </Link>
-            );
-          })}
+              />
+            </button>
+
+            <AnimatePresence>
+              {openMenu === 'services' && (
+                <motion.div
+                  role="menu"
+                  aria-label="Services menu"
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                  className="absolute top-full left-0 z-50 mt-2.5 w-[310px] rounded-2xl border border-slate-200/80 bg-white p-2 shadow-[0_20px_50px_rgba(15,23,42,0.14)]"
+                >
+                  {SERVICE_LINKS.map((item) => {
+                    const Icon = item.icon;
+                    const active = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href + item.label}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={() => setOpenMenu(null)}
+                        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                          active ? 'bg-blue-50' : 'hover:bg-slate-50'
+                        }`}
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                          <Icon className="h-4.5 w-4.5" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={`block text-[14px] font-semibold leading-tight ${
+                              active ? 'text-blue-600' : 'text-slate-900 group-hover:text-blue-600'
+                            }`}
+                          >
+                            {item.label}
+                          </span>
+                          <span className="block truncate text-[12px] text-slate-500">
+                            {item.description}
+                          </span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Explore Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setOpenMenu('explore')}
+            onMouseLeave={() => setOpenMenu(null)}
+          >
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={openMenu === 'explore'}
+              onClick={() => setOpenMenu(openMenu === 'explore' ? null : 'explore')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                isExploreActive || openMenu === 'explore'
+                  ? 'bg-blue-50 text-blue-600'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+              }`}
+            >
+              <span>Explore</span>
+              <FiChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  openMenu === 'explore' ? 'rotate-180 text-blue-600' : ''
+                }`}
+              />
+            </button>
+
+            <AnimatePresence>
+              {openMenu === 'explore' && (
+                <motion.div
+                  role="menu"
+                  aria-label="Explore menu"
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                  className="absolute top-full right-0 z-50 mt-2.5 w-[310px] rounded-2xl border border-slate-200/80 bg-white p-2 shadow-[0_20px_50px_rgba(15,23,42,0.14)]"
+                >
+                  {EXPLORE_LINKS.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActive(item.href);
+                    return (
+                      <Link
+                        key={item.href + item.label}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={() => setOpenMenu(null)}
+                        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                          active ? 'bg-blue-50' : 'hover:bg-slate-50'
+                        }`}
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                          <Icon className="h-4.5 w-4.5" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={`block text-[14px] font-semibold leading-tight ${
+                              active ? 'text-blue-600' : 'text-slate-900 group-hover:text-blue-600'
+                            }`}
+                          >
+                            {item.label}
+                          </span>
+                          <span className="block truncate text-[12px] text-slate-500">
+                            {item.description}
+                          </span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </nav>
 
-        {(['Services','More'] as const).map((menu) => (<div key={menu} className="relative hidden lg:block" onMouseEnter={() => setOpenMenu(menu)} onMouseLeave={() => setOpenMenu(null)}><button type="button" aria-haspopup="menu" aria-expanded={openMenu === menu} onClick={() => setOpenMenu(openMenu === menu ? null : menu)} className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-900/5 hover:text-neutral-950 dark:text-neutral-200 dark:hover:bg-white/10 dark:hover:text-white">{menu} <FiChevronDown className={`h-4 w-4 transition ${openMenu === menu ? 'rotate-180' : ''}`} /></button>{openMenu === menu && (<div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-foreground/10 bg-white p-2 shadow-xl dark:bg-neutral-900">{(menu === 'Services' ? SERVICE_LINKS : MORE_LINKS).map((item) => (<Link key={item.href + item.label} href={item.href} role="menuitem" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-emerald-50 hover:text-emerald-800 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:hover:text-white">{item.label}</Link>))}</div>)}</div>))} {/* Desktop CTA + Theme Toggle */}
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
+        {/* Desktop Right Actions — Single Contact CTA */}
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <ThemeToggle />
           <Link
             href="/contact"
-            className="group inline-flex h-[40px] items-center gap-2 rounded-full border border-[#00D6A0]/50 bg-[#003F35]/55 px-4 text-[13px] font-medium text-white shadow-[0_0_24px_rgba(0,214,160,0.16)] backdrop-blur-md transition-all duration-300 hover:border-[#00D6A0] hover:bg-[#007F6B]/55 hover:shadow-[0_0_32px_rgba(0,214,160,0.32)]"
+            className="group inline-flex h-11 items-center gap-2 rounded-full bg-blue-600 px-6 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.28)] transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            <span>Let&apos;s Talk</span>
-            <FiArrowUpRight className="h-3.5 w-3.5 text-[#00D6A0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>Contact</span>
+            <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
-        {/* Mobile Theme Toggle + Hamburger */}
+        {/* Mobile Actions */}
         <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#00D6A0]/25 bg-[#041512]/70 text-white backdrop-blur-md transition hover:border-[#00D6A0]/60"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 transition hover:bg-slate-50"
           >
             {mobileOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer with Expandable Services & Explore Accordions */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-[65px] right-4 left-4 overflow-hidden rounded-2xl border border-[#00D6A0]/20 bg-[#041512]/95 p-4 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-x-0 top-[76px] z-40 max-h-[calc(100vh-76px)] overflow-y-auto border-t border-slate-200 bg-white p-4 shadow-2xl sm:top-[84px] lg:hidden"
           >
-            <div className="flex flex-col gap-1">
-              {NAV_LINKS.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`rounded-xl px-4 py-2.5 text-sm font-medium transition ${
-                      active
-                        ? 'border border-[#00D6A0]/30 bg-[#003F35]/60 text-[#00D6A0]'
-                        : 'text-[#A5B8B1] hover:bg-[#003F35]/30 hover:text-white'
+            <div className="mx-auto flex max-w-lg flex-col gap-1">
+              <Link
+                href="/"
+                className={`rounded-xl px-4 py-3 text-[15px] font-semibold ${
+                  isActive('/') ? 'bg-blue-50 text-blue-600' : 'text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                Home
+              </Link>
+              <Link
+                href="/about"
+                className={`rounded-xl px-4 py-3 text-[15px] font-semibold ${
+                  isActive('/about')
+                    ? 'bg-blue-50 text-blue-600'
+                    : 'text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                About
+              </Link>
+
+              {/* Services Accordion */}
+              <div className="rounded-xl border border-slate-200/80">
+                <button
+                  type="button"
+                  aria-expanded={mobileAccordion === 'services'}
+                  onClick={() =>
+                    setMobileAccordion(mobileAccordion === 'services' ? null : 'services')
+                  }
+                  className="flex w-full items-center justify-between px-4 py-3 text-[15px] font-semibold text-slate-900"
+                >
+                  <span>Services</span>
+                  <FiChevronDown
+                    className={`h-4.5 w-4.5 text-blue-600 transition-transform ${
+                      mobileAccordion === 'services' ? 'rotate-180' : ''
                     }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
+                  />
+                </button>
+                {mobileAccordion === 'services' && (
+                  <div className="space-y-1 border-t border-slate-100 p-2">
+                    {SERVICE_LINKS.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href + item.label}
+                          href={item.href}
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-blue-600"
+                        >
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span>{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Explore Accordion */}
+              <div className="rounded-xl border border-slate-200/80">
+                <button
+                  type="button"
+                  aria-expanded={mobileAccordion === 'explore'}
+                  onClick={() =>
+                    setMobileAccordion(mobileAccordion === 'explore' ? null : 'explore')
+                  }
+                  className="flex w-full items-center justify-between px-4 py-3 text-[15px] font-semibold text-slate-900"
+                >
+                  <span>Explore</span>
+                  <FiChevronDown
+                    className={`h-4.5 w-4.5 text-blue-600 transition-transform ${
+                      mobileAccordion === 'explore' ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {mobileAccordion === 'explore' && (
+                  <div className="space-y-1 border-t border-slate-100 p-2">
+                    {EXPLORE_LINKS.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.href + item.label}
+                          href={item.href}
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-blue-600"
+                        >
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span>{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
               <Link
                 href="/contact"
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#00D6A0] px-4 py-3 text-sm font-semibold text-[#020807] transition hover:bg-[#00f0b4]"
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-[15px] font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
               >
-                <span>Let&apos;s Talk</span>
-                <FiArrowUpRight className="h-4 w-4" />
+                <span>Contact</span>
+                <FiArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </motion.div>

@@ -22,6 +22,7 @@ const SERVICE_LINKS = [
   { label: 'PCB & Electronics', href: '/services/electronics-pcb-design' },
   { label: 'Artificial Intelligence', href: '/services/artificial-intelligence' },
   { label: 'Digital Marketing', href: '/services/digital-marketing' },
+  { label: 'SEO Services', href: '/services/seo-services' },
   { label: '3D Printing', href: '/services/3d-printing' },
   { label: 'App Development', href: '/services/app-development' },
   { label: 'Web Development', href: '/services/web-development' },
