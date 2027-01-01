@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { FiEdit2, FiPlus, FiShoppingBag, FiTrash2, FiX } from 'react-icons/fi';
-import { SITE_CONFIG } from '@/lib/seo';
+import { SITE_CONFIG } from '@/lib/seo'; import { ActionMenu } from './ActionMenu';
 
 interface StoreProduct {
   _id: string;
@@ -418,7 +418,7 @@ export function StoreManagerPanel({ token }: { token: string }) {
                         className="rounded-lg border border-red-500/30 p-1.5 text-red-400 hover:bg-red-500/10"
                         aria-label="Delete"
                       >
-                        <FiTrash2 className="h-3.5 w-3.5" />
+                        <FiTrash2 className="h-3.5 w-3.5" /></button><ActionMenu items={[{ label: 'Edit', icon: <FiEdit2 />, onClick: () => startEdit(p) }, { label: 'Delete', icon: <FiTrash2 />, danger: true, onClick: () => handleDeleteProduct(p._id) }]} /><button type="button" className="hidden" aria-label="More actions">
                       </button>
                     </td>
                   </tr>

@@ -19,7 +19,7 @@ const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
-export function Navbar() {
+const SERVICE_LINKS = [{label:'All Services',href:'/services'},{label:'IT Solutions',href:'/services/it-solutions'},{label:'Robotics & Automation',href:'/services/robotics-automation'},{label:'PCB & Electronics',href:'/services/electronics-pcb-design'},{label:'Artificial Intelligence',href:'/services/artificial-intelligence'},{label:'Digital Marketing',href:'/services/digital-marketing'},{label:'3D Printing',href:'/services/3d-printing'},{label:'App Development',href:'/services/app-development'},{label:'Web Development',href:'/services/web-development'},{label:'Business Support',href:'/solutions'}]; const MORE_LINKS = [{label:'Integrated Solutions',href:'/solutions'},{label:'Projects Portfolio',href:'/projects'},{label:'Robotics Store',href:'/store'},{label:'College Projects',href:'/college-projects'},{label:'Customer Portal',href:'/portal'},{label:'Blog & Insights',href:'/blog'},{label:'Knowledge Base',href:'/knowledge-base'},{label:'FAQ',href:'/faq'},{label:'RSS Feed',href:'/feed.xml'},{label:'Atom Feed',href:'/atom.xml'}]; export function Navbar() { const [openMenu, setOpenMenu] = useState<string | null>(null);
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -98,7 +98,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA + Theme Toggle */}
+        {(['Services','More'] as const).map((menu) => (<div key={menu} className="relative hidden lg:block"><button type="button" aria-haspopup="menu" aria-expanded={openMenu === menu} onClick={() => setOpenMenu(openMenu === menu ? null : menu)} className="rounded-full px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-foreground/5">{menu} ▾</button>{openMenu === menu && (<div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-foreground/10 bg-background p-2 shadow-xl">{(menu === 'Services' ? SERVICE_LINKS : MORE_LINKS).map((item) => (<Link key={item.href + item.label} href={item.href} role="menuitem" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-foreground/80 hover:bg-foreground/5">{item.label}</Link>))}</div>)}</div>))} {/* Desktop CTA + Theme Toggle */}
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           <ThemeToggle />
           <Link

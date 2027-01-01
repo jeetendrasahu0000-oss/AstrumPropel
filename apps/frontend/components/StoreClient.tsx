@@ -186,7 +186,7 @@ export function StoreClient({ initialProducts }: { initialProducts: StoreProduct
             <button
               key={item._id}
               type="button"
-              onClick={() => openProduct(item)}
+              onClick={() => { window.location.href = `/store/${(item as StoreProductItem & { slug?: string }).slug || item._id}`; }}
               className="glass-panel group flex flex-col overflow-hidden rounded-3xl border border-[#00D6A0]/20 text-left transition duration-300 hover:-translate-y-1 hover:border-[#00D6A0]/55"
             >
               <div className="relative h-52 w-full overflow-hidden bg-[#041512]">

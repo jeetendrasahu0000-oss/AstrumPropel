@@ -41,16 +41,16 @@ export function ActionMenu({ items }: { items: ActionItem[] }) {
       if (e.key === 'Escape') setOpen(false);
     };
 
-    const handleScroll = () => setOpen(false);
+    
 
     window.addEventListener('mousedown', handleOutside);
     window.addEventListener('keydown', handleKey);
-    window.addEventListener('scroll', handleScroll, true);
+    
 
     return () => {
       window.removeEventListener('mousedown', handleOutside);
       window.removeEventListener('keydown', handleKey);
-      window.removeEventListener('scroll', handleScroll, true);
+      
     };
   }, [open]);
 
@@ -79,7 +79,7 @@ export function ActionMenu({ items }: { items: ActionItem[] }) {
       <button
         ref={btnRef}
         type="button"
-        onClick={toggle}
+        onMouseDown={(e) => e.stopPropagation()} onClick={toggle} aria-haspopup="menu" 
         aria-label="Open row actions"
         aria-expanded={open}
         className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#00D6A0]/20 bg-[#020807] text-[#A5B8B1] transition hover:border-[#00D6A0] hover:text-[#00D6A0]"
