@@ -747,18 +747,17 @@ export default function AdminPage() {
       <div className="flex min-h-screen items-center justify-center bg-[#020807] px-5">
         <div className="glass-panel w-full max-w-md rounded-3xl border border-[#00D6A0]/25 p-8">
           <div className="mb-6 flex items-center gap-3">
-            <div className="relative h-10 w-10">
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl">
               <Image
                 src="/images/astrumpropel-logo.png"
-                alt="AstrumPropel"
+                alt="Astrum Propel Logo"
                 fill
-                sizes="40px"
-                className="object-contain"
+                sizes="48px" className="logo-dark object-contain" priority /> <Image src="/images/astrumpropel-logo-green.png" alt="Astrum Propel Logo" fill sizes="48px" className="logo-light object-contain" priority
               />
             </div>
             <div>
               <p className="font-display text-lg font-semibold text-white">
-                Astrum<span className="text-[#00D6A0]">Propel</span>
+                Astrum{' '}<span className="text-[#00D6A0]">Propel</span>
               </p>
               <p className="text-[11px] tracking-widest text-[#00D6A0] uppercase">Admin Portal</p>
             </div>
@@ -844,7 +843,7 @@ export default function AdminPage() {
             <div className="relative h-8 w-8 shrink-0">
               <Image
                 src="/images/astrumpropel-logo.png"
-                alt="AstrumPropel"
+                alt="Astrum Propel Logo"
                 fill
                 sizes="32px"
                 className="object-contain"
