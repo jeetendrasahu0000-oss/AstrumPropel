@@ -35,6 +35,7 @@ const EXPLORE_LINKS = [
   { label: 'Projects Portfolio', href: '/projects' },
   { label: 'Robotics Store', href: '/store' },
   { label: 'College Projects', href: '/college-projects' },
+  { label: 'Request a Quote', href: '/quote' },
   { label: 'Customer Portal', href: '/portal' },
 ];
 

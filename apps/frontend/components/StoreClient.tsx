@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { FiCheckCircle, FiSearch, FiShoppingBag, FiTag, FiX } from 'react-icons/fi';
+import Link from 'next/link';
+import { FiArrowUpRight, FiCheckCircle, FiSearch, FiShoppingBag, FiTag, FiX } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SITE_CONFIG } from '@/lib/seo';
 
@@ -50,6 +51,7 @@ const STOCK_LABEL: Record<string, string> = {
 export function StoreClient({ initialProducts }: { initialProducts: StoreProductItem[] }) {
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
+  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'name'>('featured');
   const [selected, setSelected] = useState<StoreProductItem | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -65,7 +67,7 @@ export function StoreClient({ initialProducts }: { initialProducts: StoreProduct
   });
 
   const filtered = useMemo(() => {
-    return initialProducts.filter((item) => {
+    const list = initialProducts.filter((item) => {
       const catOk = category === 'All' || item.category === category;
       const q = search.trim().toLowerCase();
       const qOk =
@@ -75,7 +77,20 @@ export function StoreClient({ initialProducts }: { initialProducts: StoreProduct
         item.category.toLowerCase().includes(q);
       return catOk && qOk;
     });
-  }, [initialProducts, category, search]);
+
+    if (sortBy === 'price-asc') {
+      return [...list].sort(
+        (a, b) => (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER),
+      );
+    }
+    if (sortBy === 'price-desc') {
+      return [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+    }
+    if (sortBy === 'name') {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    return [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+  }, [initialProducts, category, search, sortBy]);
 
   const openProduct = (item: StoreProductItem) => {
     setSelected(item);
@@ -147,15 +162,30 @@ export function StoreClient({ initialProducts }: { initialProducts: StoreProduct
           ))}
         </div>
 
-        <div className="relative w-full md:w-72">
-          <FiSearch className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A5B8B1]/60" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search kits, PCBs, modules..."
-            className="w-full rounded-full border border-[#00D6A0]/20 bg-[#041512]/70 py-2 pr-4 pl-10 text-xs text-white placeholder:text-[#A5B8B1]/50 focus:border-[#00D6A0] focus:outline-none"
-          />
+        <div className="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center md:w-auto">
+          <div className="relative w-full md:w-64">
+            <FiSearch className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A5B8B1]/60" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search kits, PCBs, modules..."
+              className="w-full rounded-full border border-[#00D6A0]/20 bg-[#041512]/70 py-2 pr-4 pl-10 text-xs text-white placeholder:text-[#A5B8B1]/50 focus:border-[#00D6A0] focus:outline-none"
+            />
+          </div>
+          <select
+            aria-label="Sort products"
+            value={sortBy}
+            onChange={(e) =>
+              setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'name')
+            }
+            className="rounded-full border border-[#00D6A0]/20 bg-[#041512]/70 px-4 py-2 text-xs text-white focus:border-[#00D6A0] focus:outline-none"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
         </div>
       </div>
 
@@ -195,6 +225,7 @@ export function StoreClient({ initialProducts }: { initialProducts: StoreProduct
                   <img
                     src={item.imageUrl}
                     alt={item.title}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
@@ -225,9 +256,19 @@ export function StoreClient({ initialProducts }: { initialProducts: StoreProduct
                     <FiTag className="h-3.5 w-3.5" />
                     {formatPrice(item)}
                   </span>
-                  <span className="rounded-full bg-[#00D6A0]/15 px-3.5 py-1.5 text-xs font-semibold text-[#00D6A0] transition group-hover:bg-[#00D6A0] group-hover:text-[#020807]">
-                    Buy / Inquire
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/store/${item.slug || item._id}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#00D6A0]/25 px-3 py-1.5 text-xs font-medium text-[#A5B8B1] transition hover:border-[#00D6A0] hover:text-white"
+                    >
+                      <span>Details</span>
+                      <FiArrowUpRight className="h-3 w-3" />
+                    </Link>
+                    <span className="rounded-full bg-[#00D6A0]/15 px-3.5 py-1.5 text-xs font-semibold text-[#00D6A0] transition group-hover:bg-[#00D6A0] group-hover:text-[#020807]">
+                      Buy
+                    </span>
+                  </div>
                 </div>
               </div>
             </button>
