@@ -19,7 +19,6 @@ import {
   FiLayers,
   FiMenu,
   FiMonitor,
-  FiPenTool,
   FiSearch,
   FiShoppingBag,
   FiTrendingUp,
@@ -127,12 +126,6 @@ const EXPLORE_LINKS: DropdownItem[] = [
     description: 'B.Tech, M.Tech & Diploma support',
   },
   {
-    label: 'Blog & Insights',
-    href: '/blog',
-    icon: FiPenTool,
-    description: 'Guides, updates & research',
-  },
-  {
     label: 'Knowledge Base',
     href: '/knowledge-base',
     icon: FiBookOpen,
@@ -214,7 +207,7 @@ export function Navbar() {
         <Link
           href="/"
           aria-label="AstrumPropel Home"
-          className="group flex shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 rounded-lg"
+          className="group flex shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-lg"
         >
           <div className="relative h-9 w-9 overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-105">
             <Image
@@ -227,7 +220,7 @@ export function Navbar() {
             />
           </div>
           <span className="font-display text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
-            Astrum<span className="text-blue-600">Propel</span>
+            Astrum<span className="text-emerald-600">Propel</span>
           </span>
         </Link>
 
@@ -235,9 +228,9 @@ export function Navbar() {
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           <Link
             href="/"
-            className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+            className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
               isActive('/')
-                ? 'bg-blue-50 text-blue-600'
+                ? 'bg-emerald-50 text-emerald-600'
                 : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
             }`}
           >
@@ -246,9 +239,9 @@ export function Navbar() {
 
           <Link
             href="/about"
-            className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+            className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
               isActive('/about')
-                ? 'bg-blue-50 text-blue-600'
+                ? 'bg-emerald-50 text-emerald-600'
                 : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
             }`}
           >
@@ -266,16 +259,16 @@ export function Navbar() {
               aria-haspopup="menu"
               aria-expanded={openMenu === 'services'}
               onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
                 isActive('/services') || openMenu === 'services'
-                  ? 'bg-blue-50 text-blue-600'
+                  ? 'bg-emerald-50 text-emerald-600'
                   : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
               }`}
             >
               <span>Services</span>
               <FiChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
-                  openMenu === 'services' ? 'rotate-180 text-blue-600' : ''
+                  openMenu === 'services' ? 'rotate-180 text-emerald-600' : ''
                 }`}
               />
             </button>
@@ -300,17 +293,17 @@ export function Navbar() {
                         href={item.href}
                         role="menuitem"
                         onClick={() => setOpenMenu(null)}
-                        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                          active ? 'bg-blue-50' : 'hover:bg-slate-50'
+                        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
+                          active ? 'bg-emerald-50' : 'hover:bg-slate-50'
                         }`}
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-600 group-hover:text-white">
                           <Icon className="h-4.5 w-4.5" />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span
                             className={`block text-[14px] font-semibold leading-tight ${
-                              active ? 'text-blue-600' : 'text-slate-900 group-hover:text-blue-600'
+                              active ? 'text-emerald-600' : 'text-slate-900 group-hover:text-emerald-600'
                             }`}
                           >
                             {item.label}
@@ -338,16 +331,16 @@ export function Navbar() {
               aria-haspopup="menu"
               aria-expanded={openMenu === 'explore'}
               onClick={() => setOpenMenu(openMenu === 'explore' ? null : 'explore')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
                 isExploreActive || openMenu === 'explore'
-                  ? 'bg-blue-50 text-blue-600'
+                  ? 'bg-emerald-50 text-emerald-600'
                   : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
               }`}
             >
               <span>Explore</span>
               <FiChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
-                  openMenu === 'explore' ? 'rotate-180 text-blue-600' : ''
+                  openMenu === 'explore' ? 'rotate-180 text-emerald-600' : ''
                 }`}
               />
             </button>
@@ -372,17 +365,17 @@ export function Navbar() {
                         href={item.href}
                         role="menuitem"
                         onClick={() => setOpenMenu(null)}
-                        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                          active ? 'bg-blue-50' : 'hover:bg-slate-50'
+                        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
+                          active ? 'bg-emerald-50' : 'hover:bg-slate-50'
                         }`}
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-600 group-hover:text-white">
                           <Icon className="h-4.5 w-4.5" />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span
                             className={`block text-[14px] font-semibold leading-tight ${
-                              active ? 'text-blue-600' : 'text-slate-900 group-hover:text-blue-600'
+                              active ? 'text-emerald-600' : 'text-slate-900 group-hover:text-emerald-600'
                             }`}
                           >
                             {item.label}
@@ -398,6 +391,17 @@ export function Navbar() {
               )}
             </AnimatePresence>
           </div>
+
+          <Link
+            href="/blog"
+            className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
+              isActive('/blog')
+                ? 'bg-emerald-50 text-emerald-700'
+                : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+            }`}
+          >
+            Blog
+          </Link>
         </nav>
 
         {/* Desktop Right Actions — Single Contact CTA */}
@@ -405,7 +409,7 @@ export function Navbar() {
           <ThemeToggle />
           <Link
             href="/contact"
-            className="group inline-flex h-11 items-center gap-2 rounded-full bg-blue-600 px-6 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.28)] transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="group inline-flex h-11 items-center gap-2 rounded-full bg-emerald-600 px-6 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(5,150,105,0.28)] transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
           >
             <span>Contact</span>
             <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -441,7 +445,7 @@ export function Navbar() {
               <Link
                 href="/"
                 className={`rounded-xl px-4 py-3 text-[15px] font-semibold ${
-                  isActive('/') ? 'bg-blue-50 text-blue-600' : 'text-slate-900 hover:bg-slate-50'
+                  isActive('/') ? 'bg-emerald-50 text-emerald-600' : 'text-slate-900 hover:bg-slate-50'
                 }`}
               >
                 Home
@@ -450,7 +454,7 @@ export function Navbar() {
                 href="/about"
                 className={`rounded-xl px-4 py-3 text-[15px] font-semibold ${
                   isActive('/about')
-                    ? 'bg-blue-50 text-blue-600'
+                    ? 'bg-emerald-50 text-emerald-600'
                     : 'text-slate-900 hover:bg-slate-50'
                 }`}
               >
@@ -469,7 +473,7 @@ export function Navbar() {
                 >
                   <span>Services</span>
                   <FiChevronDown
-                    className={`h-4.5 w-4.5 text-blue-600 transition-transform ${
+                    className={`h-4.5 w-4.5 text-emerald-600 transition-transform ${
                       mobileAccordion === 'services' ? 'rotate-180' : ''
                     }`}
                   />
@@ -482,9 +486,9 @@ export function Navbar() {
                         <Link
                           key={item.href + item.label}
                           href={item.href}
-                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-blue-600"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-emerald-50 hover:text-emerald-600"
                         >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                             <Icon className="h-4 w-4" />
                           </span>
                           <span>{item.label}</span>
@@ -507,7 +511,7 @@ export function Navbar() {
                 >
                   <span>Explore</span>
                   <FiChevronDown
-                    className={`h-4.5 w-4.5 text-blue-600 transition-transform ${
+                    className={`h-4.5 w-4.5 text-emerald-600 transition-transform ${
                       mobileAccordion === 'explore' ? 'rotate-180' : ''
                     }`}
                   />
@@ -520,9 +524,9 @@ export function Navbar() {
                         <Link
                           key={item.href + item.label}
                           href={item.href}
-                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-blue-50 hover:text-blue-600"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-emerald-50 hover:text-emerald-600"
                         >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                             <Icon className="h-4 w-4" />
                           </span>
                           <span>{item.label}</span>
@@ -534,8 +538,19 @@ export function Navbar() {
               </div>
 
               <Link
+                href="/blog"
+                className={`rounded-xl px-4 py-3 text-[15px] font-semibold ${
+                  isActive('/blog')
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                Blog
+              </Link>
+
+              <Link
                 href="/contact"
-                className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-[15px] font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-3.5 text-[15px] font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700"
               >
                 <span>Contact</span>
                 <FiArrowRight className="h-4 w-4" />
