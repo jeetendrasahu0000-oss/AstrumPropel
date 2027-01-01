@@ -840,7 +840,7 @@ export default function AdminPage() {
       >
         <div className="flex h-[65px] items-center justify-between border-b border-white/10 px-4">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="relative h-8 w-8 shrink-0">
+            <div className="relative h-11 w-11 shrink-0 rounded-2xl border border-emerald-400/40 bg-emerald-600/90 p-1 shadow-lg">
               <Image
                 src="/images/astrumpropel-logo.png"
                 alt="Astrum Propel Logo"
@@ -1334,7 +1334,7 @@ export default function AdminPage() {
                           <div className="flex items-center gap-3">
                             <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-[#041512]">
                               <Image
-                                src={String(s.imageUrl || `/images/services/${String(s.slug)}.${String(s.slug) === '3d-printing' ? 'jpg' : 'png'}`)}
+                                src={String(s.imageUrl || `/images/services/${String(s.slug)}.${String(s.slug) === '3d-printing' ? 'jpg' : 'webp'}`)}
                                 alt={String(s.title)}
                                 fill
                                 sizes="64px"

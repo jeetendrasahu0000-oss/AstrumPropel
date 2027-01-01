@@ -40,8 +40,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-50 h-[65px] transition-colors duration-300 ${
-        scrolled ? 'glass-nav' : 'bg-[#020807]/40 backdrop-blur-md'
+      className={`fixed top-3 right-3 left-3 sm:top-4 sm:right-5 sm:left-5 z-50 rounded-full border border-white/30 bg-[linear-gradient(135deg,rgba(255,255,255,0.32),rgba(255,255,255,0.10)_42%,rgba(0,214,160,0.16)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-1px_0_rgba(255,255,255,0.14),inset_1px_0_0_rgba(255,255,255,0.18),0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-500 ${
+        scrolled ? 'bg-[linear-gradient(135deg,rgba(255,255,255,0.42),rgba(255,255,255,0.14)_42%,rgba(0,214,160,0.22)_100%)]' : ''
       }`}
     >
       <div className="mx-auto flex h-[65px] max-w-7xl items-center justify-between px-5 sm:px-8">

@@ -7,15 +7,15 @@ import { ServiceIcon } from '@/components/ServiceIcon';
 import { ServiceItem } from '@/lib/data';
 
 const SERVICE_IMAGE_FALLBACKS: Record<string, string> = {
-  'it-solutions': '/images/services/it-solutions.png',
-  robotics: '/images/services/robotics.png',
-  'pcb-design': '/images/services/pcb-design.png',
-  'artificial-intelligence': '/images/services/artificial-intelligence.png',
-  'digital-marketing': '/images/services/digital-marketing.png',
+  'it-solutions': '/images/services/it-solutions.webp',
+  robotics: '/images/services/robotics.webp',
+  'pcb-design': '/images/services/pcb-design.webp',
+  'artificial-intelligence': '/images/services/artificial-intelligence.webp',
+  'digital-marketing': '/images/services/digital-marketing.webp',
   '3d-printing': '/images/services/3d-printing.jpg',
-  'app-development': '/images/services/app-development.png',
-  'web-development': '/images/services/web-development.png',
-  'business-support': '/images/services/business-support.png', 'robotics-automation': '/images/services/robotics.png', 'pcb-electronics': '/images/services/pcb-design.png', 'software-development': '/images/services/web-development.png', 'digital-business-solutions': '/images/services/business-support.png', 'seo-services': '/images/services/seo-services.png',
+  'app-development': '/images/services/app-development.webp',
+  'web-development': '/images/services/web-development.webp',
+  'business-support': '/images/services/business-support.webp', 'robotics-automation': '/images/services/robotics.webp', 'pcb-electronics': '/images/services/pcb-design.webp', 'software-development': '/images/services/web-development.webp', 'digital-business-solutions': '/images/services/business-support.webp', 'seo-services': '/images/services/seo-services.webp',
 };
 
 export function ServicesSection({ services }: { services: ServiceItem[] }) {
@@ -66,7 +66,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
             const imgSrc =
               service.imageUrl ||
               SERVICE_IMAGE_FALLBACKS[service.slug] ||
-              '/images/services/it-solutions.png';
+              '/images/services/it-solutions.webp';
 
             // Staggered sticky top offset for effortless layered stacking
             const stickyTop = 94 + Math.min(index, 5) * 12;
@@ -90,7 +90,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
                       className="object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
                     <Image
-                      src={service.imageUrl || `/images/services-light/${service.slug}.${service.slug === '3d-printing' ? 'jpg' : 'png'}`}
+                      src={service.imageUrl || `/images/services-light/${service.slug}.${service.slug === '3d-printing' ? 'jpg' : 'webp'}`}
                       alt={`${service.title} — AstrumPropel`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 64vw"
