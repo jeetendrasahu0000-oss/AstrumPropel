@@ -6,6 +6,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { SupportAssistant } from '@/components/SupportAssistant';
 import { CookieConsent } from '@/components/CookieConsent';
+import { CurtainReveal } from '@/components/CurtainReveal';
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -17,6 +18,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <CurtainReveal />
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
