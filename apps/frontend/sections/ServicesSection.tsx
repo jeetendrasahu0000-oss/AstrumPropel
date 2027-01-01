@@ -20,7 +20,7 @@ const SERVICE_IMAGE_FALLBACKS: Record<string, string> = {
 
 export function ServicesSection({ services }: { services: ServiceItem[] }) {
   return (
-    <section id="services" className="relative bg-[#020807] py-20 sm:py-28">
+    <section id="services" className="relative bg-[#020807] py-14 sm:py-20 lg:py-24">
       {/* Subtle atmospheric emerald glow */}
       <div
         aria-hidden="true"
@@ -61,7 +61,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
         </div>
 
         {/* RIGHT COLUMN — Sticky Stacking Cards (silky smooth glide) */}
-        <div className="space-y-8 lg:col-span-8 lg:space-y-20 lg:pb-16">
+        <p className="-mb-8 text-right text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-300/70 lg:hidden">Swipe →</p><div className="-mx-5 flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:block lg:space-y-20 lg:overflow-visible lg:px-0 lg:pb-16 lg:col-span-8">
           {services.map((service, index) => {
             const imgSrc =
               service.imageUrl ||
@@ -75,7 +75,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
               <div
                 key={service.slug}
                 style={{ top: `${stickyTop}px`, zIndex: index + 1 }}
-                className="group relative will-change-transform transform-gpu lg:sticky"
+                className="group relative w-[85%] shrink-0 snap-center will-change-transform transform-gpu sm:w-[70%] lg:w-auto lg:sticky"
               >
                 <Link
                   href={`/services/${service.slug}`}
