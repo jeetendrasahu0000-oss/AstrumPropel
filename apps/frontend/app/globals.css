@@ -475,3 +475,7 @@ html[data-theme="light"] #services a:hover .group-hover\:bg-\[\#00D6A0\] span,
 html[data-theme="light"] #services a:hover .group-hover\:bg-\[\#00D6A0\] svg {
   color: #020807 !important;
 }
+
+/* Light theme hero: force a light hero surface so dark hero text stays readable. */
+html[data-theme="light"] #home { background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(0, 214, 160, 0.16) 0%, rgba(244, 247, 245, 0) 55%), #f4f7f5 !important; }
+html[data-theme="light"] #home .bg-gradient-to-b { background-image: linear-gradient(to bottom, rgba(244, 247, 245, 0.85), rgba(244, 247, 245, 0.15), #f4f7f5) !important; }
