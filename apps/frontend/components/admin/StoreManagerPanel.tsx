@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { FiEdit2, FiPlus, FiShoppingBag, FiTrash2, FiX } from 'react-icons/fi';
+import { FiEdit2, FiEye, FiPlus, FiShoppingBag, FiTrash2, FiX } from 'react-icons/fi';
 import { SITE_CONFIG } from '@/lib/seo'; import { ActionMenu } from './ActionMenu';
 
 interface StoreProduct {
@@ -408,7 +408,7 @@ export function StoreManagerPanel({ token }: { token: string }) {
                         type="button"
                         onClick={() => startEdit(p)}
                         className="mr-2 rounded-lg border border-white/15 p-1.5 text-[#A5B8B1] hover:text-white"
-                        aria-label="Edit"
+                        aria-label="Edit" hidden
                       >
                         <FiEdit2 className="h-3.5 w-3.5" />
                       </button>
@@ -416,9 +416,9 @@ export function StoreManagerPanel({ token }: { token: string }) {
                         type="button"
                         onClick={() => handleDeleteProduct(p._id)}
                         className="rounded-lg border border-red-500/30 p-1.5 text-red-400 hover:bg-red-500/10"
-                        aria-label="Delete"
+                        aria-label="Delete" hidden
                       >
-                        <FiTrash2 className="h-3.5 w-3.5" /></button><ActionMenu items={[{ label: 'Edit', icon: <FiEdit2 />, onClick: () => startEdit(p) }, { label: 'Delete', icon: <FiTrash2 />, danger: true, onClick: () => handleDeleteProduct(p._id) }]} /><button type="button" className="hidden" aria-label="More actions">
+                        <FiTrash2 className="h-3.5 w-3.5" /></button><ActionMenu items={[{ label: 'View', icon: <FiEye />, onClick: () => window.open(`/store/${p.slug || p._id}`, '_blank') }, { label: 'Edit', icon: <FiEdit2 />, onClick: () => startEdit(p) }, { label: 'Delete', icon: <FiTrash2 />, danger: true, onClick: () => handleDeleteProduct(p._id) }]} /><button type="button" className="hidden" aria-label="More actions">
                       </button>
                     </td>
                   </tr>
