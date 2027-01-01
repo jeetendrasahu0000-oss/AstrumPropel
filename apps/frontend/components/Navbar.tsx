@@ -65,7 +65,7 @@ const SERVICE_LINKS = [{label:'All Services',href:'/services'},{label:'IT Soluti
               priority
             />
           </div>
-          <span className="font-display text-lg font-semibold tracking-tight text-white">
+          <span className="font-display text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
             Astrum<span className="text-[#00D6A0]">Propel</span>
           </span>
         </Link>
@@ -82,7 +82,7 @@ const SERVICE_LINKS = [{label:'All Services',href:'/services'},{label:'IT Soluti
                 key={link.href}
                 href={link.href}
                 className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-                  active ? 'text-white' : 'text-[#A5B8B1] hover:text-white'
+                  active ? 'text-emerald-700 dark:text-white' : 'text-neutral-600 hover:text-neutral-950 dark:text-[#A5B8B1] dark:hover:text-white'
                 }`}
               >
                 {active && (
