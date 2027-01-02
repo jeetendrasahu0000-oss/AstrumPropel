@@ -208,12 +208,44 @@ export default async function BlogDetailPage({
               </h2>
               {post.comments && post.comments.length > 0 && (
                 <div className="mt-5 space-y-4">
-                  {post.comments.map((c) => (
-                    <div key={c._id} className="glass-panel rounded-xl p-4">
-                      <p className="text-sm font-semibold text-white">{c.name}</p>
-                      <p className="mt-1.5 text-sm text-[#A5B8B1]">{c.content}</p>
-                    </div>
-                  ))}
+                  {post.comments.map((c, idx) => {
+                    const name = (c.name || 'Guest').trim();
+                    const parts = name.split(/\s+/).filter(Boolean);
+                    const initials = (
+                      parts.length >= 2
+                        ? `${parts[0][0]}${parts[parts.length - 1][0]}`
+                        : name.slice(0, 2)
+                    ).toUpperCase();
+                    const palette = [
+                      'from-emerald-500 to-teal-700 text-white',
+                      'from-teal-500 to-cyan-700 text-white',
+                      'from-emerald-600 to-green-800 text-white',
+                      'from-cyan-600 to-emerald-700 text-white',
+                    ];
+                    const avatarClass = palette[(name.charCodeAt(0) + idx) % palette.length];
+
+                    return (
+                      <div key={c._id} className="glass-panel flex items-start gap-3.5 rounded-2xl p-4 sm:p-5">
+                        <div
+                          aria-hidden="true"
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold shadow-md ring-2 ring-[#00D6A0]/25 ${avatarClass}`}
+                        >
+                          {initials}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-sm font-semibold text-white">{name}</p>
+                            {c.createdAt && (
+                              <span className="text-[11px] text-[#A5B8B1]/75">
+                                • {new Date(c.createdAt).toLocaleDateString()}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#A5B8B1]">{c.content}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
               <BlogCommentForm postId={post._id} />

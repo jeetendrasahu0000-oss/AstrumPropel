@@ -159,6 +159,12 @@ export function CommentsManagerPanel({ token }: { token: string }) {
               >
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="flex flex-wrap items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 text-[11px] font-bold text-white ring-1 ring-[#00D6A0]/30"
+                    >
+                      {((c.name || 'G').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('') || 'G').toUpperCase()}
+                    </span>
                     <span className="text-sm font-semibold text-white">{c.name}</span>
                     <span className="text-xs text-[#A5B8B1]">{c.email}</span>
                     <span
