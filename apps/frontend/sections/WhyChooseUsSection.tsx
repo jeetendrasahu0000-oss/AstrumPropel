@@ -89,39 +89,38 @@ export function WhyChooseUsSection() {
           />
         </div>
 
-        {/* Compact Architectural Grid — Hairline Editorial Rows on Mobile / Crisp 3x2 Cells on Desktop */}
-        <div className="mt-10 grid divide-y divide-[#00D6A0]/15 border-t border-b border-[#00D6A0]/15 sm:mt-12 sm:grid-cols-2 sm:divide-y-0 sm:border-r sm:border-l lg:grid-cols-3">
+        {/* Open Borderless Editorial Columns — Spacious & Clean */}
+        <div className="mt-14 grid gap-x-10 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
           {WHY_CHOOSE_US.map((item, idx) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.04 }}
-              className="group relative flex items-start gap-4 bg-[#020807] py-5 transition-colors duration-300 hover:bg-[#041512]/80 sm:flex-col sm:gap-0 sm:border-r sm:border-b sm:border-[#00D6A0]/15 sm:p-7"
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              className="group relative flex flex-col pt-6"
             >
+              {/* Soft Top Hairline Accent */}
               <span
                 aria-hidden="true"
-                className="absolute top-6 right-6 hidden h-1.5 w-1.5 rounded-full bg-[#00D6A0]/30 transition-all duration-300 group-hover:scale-125 group-hover:bg-[#00D6A0] sm:block"
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#00D6A0]/45 via-[#00D6A0]/15 to-transparent transition-all duration-500 group-hover:from-[#00D6A0] group-hover:via-[#00D6A0]/50"
               />
 
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00D6A0]/25 bg-[#00D6A0]/12 text-[#00D6A0] transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
-                <ServiceIcon iconKey={item.iconKey} className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+              <div className="flex items-center gap-3.5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#00D6A0]/12 text-[#00D6A0] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#00D6A0] group-hover:text-[#02110b] group-hover:shadow-[0_0_24px_rgba(0,214,160,0.35)]">
+                  <ServiceIcon iconKey={item.iconKey} className="h-5 w-5" />
+                </span>
+                <span className="font-mono text-[11px] tracking-[0.2em] text-[#00D6A0]/60">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
               </div>
 
-              <div className="min-w-0 flex-1 sm:mt-5">
-                <h3 className="font-display text-base font-semibold tracking-tight text-white transition group-hover:text-[#00D6A0] sm:text-lg">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#A5B8B1] sm:mt-2 sm:text-sm">
-                  {item.description}
-                </p>
-              </div>
-
-              <div
-                aria-hidden="true"
-                className="absolute right-0 bottom-0 left-0 h-[2px] origin-left scale-x-0 bg-[#00D6A0] transition-transform duration-300 group-hover:scale-x-100"
-              />
+              <h3 className="font-display mt-5 text-lg font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-[#00D6A0] sm:text-xl">
+                {item.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#A5B8B1]">
+                {item.description}
+              </p>
             </motion.div>
           ))}
         </div>

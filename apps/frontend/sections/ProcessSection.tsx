@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FiPlus, FiCornerRightDown, FiArrowUpRight } from 'react-icons/fi';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { PROCESS_STEPS } from '@/lib/data';
 
 export function ProcessSection() {
@@ -54,35 +53,45 @@ export function ProcessSection() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-            {PROCESS_STEPS.map((item, idx) => (
-              <motion.div
-                key={item.step}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.42, delay: idx * 0.05 }}
-              >
-                <SpotlightCard className="group h-full p-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-display text-3xl font-light text-[#00D6A0]">
-                      {item.step}
-                    </span>
-                    <span className="rounded-full border border-[#00D6A0]/25 bg-[#00D6A0]/10 px-2.5 py-1 text-[10px] font-semibold tracking-widest text-[#00D6A0] uppercase">
-                      Stage {idx + 1}
+          {/* Open Borderless Vertical Engineering Timeline */}
+          <div className="relative pl-10 sm:pl-14 lg:col-span-8">
+            <span
+              aria-hidden="true"
+              className="absolute top-3 bottom-3 left-[15px] w-px bg-gradient-to-b from-[#00D6A0] via-[#00D6A0]/35 to-transparent sm:left-[19px]"
+            />
+            <div className="space-y-10 sm:space-y-12">
+              {PROCESS_STEPS.map((item, idx) => (
+                <motion.div
+                  key={item.step}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                  className="group relative"
+                >
+                  {/* Glowing Timeline Node */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1.5 -left-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#020807] font-mono text-[11px] font-semibold text-[#00D6A0] ring-1 ring-[#00D6A0]/45 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#00D6A0] group-hover:text-[#02110b] group-hover:shadow-[0_0_20px_rgba(0,214,160,0.45)] sm:-left-14 sm:h-10 sm:w-10 sm:text-xs"
+                  >
+                    {item.step}
+                  </span>
+
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                    <h3 className="font-display text-2xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-[#00D6A0] sm:text-3xl">
+                      {item.title}
+                    </h3>
+                    <span className="font-mono text-[10px] tracking-[0.22em] text-[#00D6A0]/65 uppercase">
+                      Phase {idx + 1} / {PROCESS_STEPS.length}
                     </span>
                   </div>
 
-                  <h3 className="font-display mt-4 text-xl font-semibold text-white transition group-hover:text-[#00D6A0]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-relaxed text-[#A5B8B1]">
+                  <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#A5B8B1] sm:text-base">
                     {item.description}
                   </p>
-                </SpotlightCard>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

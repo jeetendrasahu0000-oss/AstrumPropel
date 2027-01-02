@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { FiAward, FiCompass, FiCpu, FiLayers, FiShield } from 'react-icons/fi';
 import { AboutHeroFilmstrip } from '@/components/AboutHeroFilmstrip';
 import TechText from '@/components/TechText';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { AboutSection } from '@/sections/AboutSection';
 import { WhyChooseUsSection } from '@/sections/WhyChooseUsSection';
 import { ProcessSection } from '@/sections/ProcessSection';
@@ -109,25 +108,31 @@ export default function AboutPage() {
             />
           </div>
 
-          {/* 5 SpotlightCard Core Values */}
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {/* 5 Open Borderless Core Values Columns */}
+          <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
             {CORE_VALUES.map((val) => {
               const Icon = val.icon;
               return (
-                <SpotlightCard key={val.title} className="group flex h-full flex-col p-6">
+                <div key={val.title} className="group relative flex flex-col pt-6">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#00D6A0]/60 via-[#00D6A0]/15 to-transparent transition-all duration-300 group-hover:from-[#00D6A0]"
+                  />
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00D6A0]/30 bg-[#00D6A0]/10 text-[#00D6A0] transition group-hover:bg-[#00D6A0] group-hover:text-[#02110b]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#00D6A0]/12 text-[#00D6A0] transition-all duration-300 group-hover:bg-[#00D6A0] group-hover:text-[#02110b] group-hover:shadow-[0_0_20px_rgba(0,214,160,0.35)]">
                       <Icon className="h-4.5 w-4.5" />
                     </span>
-                    <span className="font-mono text-xs text-[#00D6A0]/70">{val.number}</span>
+                    <span className="font-mono text-2xl font-light text-[#00D6A0]/30 transition-colors duration-300 group-hover:text-[#00D6A0]">
+                      {val.number}
+                    </span>
                   </div>
-                  <h3 className="font-display mt-5 text-base font-semibold text-white transition group-hover:text-[#00D6A0]">
+                  <h3 className="font-display mt-5 text-base font-semibold text-white transition-colors duration-300 group-hover:text-[#00D6A0]">
                     {val.title}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#A5B8B1]">
                     {val.description}
                   </p>
-                </SpotlightCard>
+                </div>
               );
             })}
           </div>

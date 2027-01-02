@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FiPlus, FiCornerRightDown, FiArrowUpRight, FiCompass, FiCpu, FiLayers, FiShield, FiTrendingUp } from 'react-icons/fi';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 const STATS = [
   { value: '9+', label: 'Technology Service Categories' },
@@ -158,29 +157,34 @@ export function AboutSection({ compact = true }: { compact?: boolean }) {
                 ))}
               </div>
 
-              {/* 5 Core Engineering Pillars — React Bits SpotlightCard Grid */}
-              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {/* 5 Core Engineering Pillars — Open Borderless Editorial List */}
+              <div className="mt-12 divide-y divide-white/10 border-t border-white/10">
                 {CORE_PILLARS.map((pillar, idx) => {
                   const Icon = pillar.icon;
                   return (
-                    <SpotlightCard
+                    <div
                       key={pillar.title}
-                      className={`p-5 ${idx === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
+                      className="group relative flex flex-col gap-3 py-5 pl-0 transition-all duration-300 hover:pl-4 sm:flex-row sm:items-center sm:gap-6"
                     >
-                      <div className="flex items-start gap-3.5">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00D6A0]/30 bg-[#00D6A0]/10 text-[#00D6A0]">
-                          <Icon className="h-4.5 w-4.5" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-3 bottom-3 left-0 w-[2px] origin-top scale-y-0 rounded-full bg-[#00D6A0] transition-transform duration-300 group-hover:scale-y-100"
+                      />
+                      <div className="flex items-center gap-3 sm:w-64 sm:shrink-0">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00D6A0]/12 text-[#00D6A0] transition-colors duration-300 group-hover:bg-[#00D6A0] group-hover:text-[#02110b]">
+                          <Icon className="h-4 w-4" />
                         </span>
-                        <div className="min-w-0">
-                          <h3 className="font-display text-base font-semibold text-white">
-                            {pillar.title}
-                          </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-[#A5B8B1]">
-                            {pillar.description}
-                          </p>
-                        </div>
+                        <h3 className="font-display text-sm font-semibold text-white transition-colors duration-300 group-hover:text-[#00D6A0] sm:text-base">
+                          {pillar.title}
+                        </h3>
                       </div>
-                    </SpotlightCard>
+                      <p className="flex-1 text-xs leading-relaxed text-[#A5B8B1] sm:text-sm">
+                        {pillar.description}
+                      </p>
+                      <span className="hidden font-mono text-[11px] text-[#00D6A0]/50 sm:inline">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
                   );
                 })}
               </div>
