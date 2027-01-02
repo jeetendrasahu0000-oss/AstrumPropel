@@ -28,11 +28,11 @@ export default function ContactPage() {
       />
 
       {/* Signal Map Hero Banner */}
-      <section className="relative overflow-hidden border-b border-[#00D6A0]/15 bg-[#020807] py-14 sm:py-20">
+      <section className="relative overflow-hidden border-b border-[#00D6A0]/20 bg-[#020807] py-14 sm:py-20">
         <SignalMapBackground />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020807] via-[#020807]/35 to-[#020807]/60"
+          className="pointer-events-none absolute inset-0 bg-[#020807]/20"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
