@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { FiArrowLeft, FiClock, FiCalendar, FiArrowUpRight } from 'react-icons/fi';
 import { BlogCommentForm } from '@/components/BlogCommentForm';
 import { BlogShareButtons } from '@/components/BlogShareButtons';
+import { ReadingProgressBar } from '@/components/ReadingProgressBar';
 import { buildBlogPostingJsonLd, buildBreadcrumbJsonLd, SITE_CONFIG } from '@/lib/seo';
 
 interface BlogPostDetail {
@@ -122,6 +123,7 @@ export default async function BlogDetailPage({
 
   return (
     <article className="min-h-screen bg-[#020807] pt-28 pb-24">
+      <ReadingProgressBar readingTimeMinutes={post.readingTimeMinutes || 5} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
