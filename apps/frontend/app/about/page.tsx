@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AboutHeroFilmstrip } from '@/components/AboutHeroFilmstrip';
 import { AboutSection } from '@/sections/AboutSection';
 import { WhyChooseUsSection } from '@/sections/WhyChooseUsSection';
 import { ProcessSection } from '@/sections/ProcessSection';
@@ -30,6 +31,10 @@ const CORE_VALUES = [
     title: 'Long-Term Thinking',
     description: 'Scalable foundations built to grow with your business rather than requiring costly rewrites.',
   },
+  {
+    title: 'Ownership & Craft',
+    description: 'Every prototype, board revision, and deployment is treated with real engineering pride.',
+  },
 ];
 
 export default function AboutPage() {
@@ -39,11 +44,12 @@ export default function AboutPage() {
   ]);
 
   return (
-    <div className="pt-24">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <AboutHeroFilmstrip />
       <AboutSection compact={false} />
 
       <section className="bg-[#020807] py-20">
@@ -57,7 +63,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {CORE_VALUES.map((val) => (
               <GlassCard key={val.title} className="p-6">
                 <h3 className="font-display text-lg font-semibold text-white">{val.title}</h3>
