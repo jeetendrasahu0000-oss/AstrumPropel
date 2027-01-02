@@ -30,7 +30,7 @@ export function SpotlightCard({
       onMouseMove={handleMove}
       onMouseEnter={() => setOpacity(1)}
       onMouseLeave={() => setOpacity(0)}
-      className={`relative overflow-hidden rounded-2xl border border-[#00D6A0]/18 bg-[#041512]/65 transition-colors duration-300 hover:border-[#00D6A0]/45 ${className}`}
+      className="relative overflow-hidden rounded-2xl border border-[#00D6A0]/18 bg-[#041512]/65 transition-colors duration-300 hover:border-[#00D6A0]/45"
     >
       <div
         aria-hidden="true"
@@ -40,7 +40,7 @@ export function SpotlightCard({
           background: `radial-gradient(360px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 68%)`,
         }}
       />
-      <div className="relative z-10 h-full">{children}</div>
+      <div className={`relative z-10 h-full ${className}`}>{children}</div>
     </div>
   );
 }
