@@ -4,7 +4,6 @@ import { usePathname } from 'next/navigation';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { SupportAssistant } from '@/components/SupportAssistant';
 import { CookieConsent } from '@/components/CookieConsent';
 import { CurtainReveal } from '@/components/CurtainReveal';
 
@@ -28,11 +27,10 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp at +91 62614 78315"
         title="Chat on WhatsApp"
-        className="fixed bottom-24 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-2xl text-white shadow-lg shadow-black/30 transition hover:scale-105 hover:bg-[#1ebe5b] sm:bottom-28 sm:right-6"
+        className="fixed bottom-5 right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-2xl text-white shadow-lg shadow-black/30 transition hover:scale-105 hover:bg-[#1ebe5b] sm:bottom-6 sm:right-6"
       >
         <FaWhatsapp />
       </a>
-      <SupportAssistant />
       <CookieConsent />
     </>
   );
