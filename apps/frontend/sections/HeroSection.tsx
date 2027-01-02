@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -10,6 +11,22 @@ import SpecularButton from '@/components/SpecularButton';
 
 export function HeroSection() {
   const router = useRouter();
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const sync = () => {
+      setIsLight(document.documentElement.getAttribute('data-theme') === 'light');
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="relative flex min-h-[82svh] flex-col overflow-hidden bg-[#020807] pt-[76px] text-white sm:min-h-[90vh] sm:pt-[84px]">
       {/* Pure emerald atmospheric ambient glow */}
@@ -21,14 +38,14 @@ export function HeroSection() {
             'radial-gradient(ellipse 68% 48% at 50% 40%, rgba(0,214,160,0.14), transparent 68%)',
         }}
       />
-      {/* Interactive WebGL2 Threads Background */}
+      {/* Interactive WebGL2 Threads Background (theme-aware contrast) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Threads
-          color="#00d6a0"
-          accentColor="#0b5c4a"
+          color={isLight ? '#007f5f' : '#00d6a0'}
+          accentColor={isLight ? '#043f31' : '#0b5c4a'}
           lineCount={85}
-          thickness={0.65}
-          softness={1.25}
+          thickness={isLight ? 0.85 : 0.65}
+          softness={isLight ? 1.0 : 1.25}
           amplitude={1.6}
           distance={0.42}
           waves={1.05}
@@ -36,12 +53,12 @@ export function HeroSection() {
           split={0.04}
           fray={0.5}
           angle={18}
-          taper={0.85}
-          brightness={1.35}
+          taper={isLight ? 0.65 : 0.85}
+          brightness={isLight ? 0.85 : 1.35}
           parting={0.22}
           enableMouseInteraction
           fade={0.18}
-          opacity={0.72}
+          opacity={isLight ? 0.55 : 0.72}
         />
       </div>
       <div
@@ -85,7 +102,7 @@ export function HeroSection() {
             tint="#04241e"
             tintOpacity={0.94}
             blur={8}
-            textColor="#f5f5f5"
+            textColor="#FFFFFF"
             lineColor="#00d6a0"
             baseColor="#1b5e4d"
             intensity={1}
@@ -97,9 +114,10 @@ export function HeroSection() {
             followMouse
             proximity={250}
             onClick={() => router.push('/contact')}
-            className="flex-1 whitespace-nowrap !px-3 !py-3 !text-[13px] sm:flex-none sm:!px-7 sm:!py-3.5 sm:!text-sm"
+            className="flex-1 whitespace-nowrap !px-3 !py-3 !text-[13px] !text-white sm:flex-none sm:!px-7 sm:!py-3.5 sm:!text-sm"
+            style={{ color: '#FFFFFF' }}
           >
-            Start a Project
+            <span style={{ color: '#FFFFFF' }}>Start a Project</span>
           </SpecularButton>
         </motion.div>
 
