@@ -1,17 +1,157 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { FiClock, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 import { ContactSection } from '@/sections/ContactSection';
 import { OfficeMapSection } from '@/components/OfficeMapSection';
+import { SignalMapBackground } from '@/components/SignalMapBackground';
+import { SITE_CONFIG, buildBreadcrumbJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Contact',
+  title: 'Contact AstrumPropel',
   description:
-    'Start your next IT, AI, robotics, PCB, electronics, web, mobile, or 3D printing project with AstrumPropel across Bengaluru, Indore, and Noida.',
+    'Start your IT, AI, robotics, PCB, electronics, web, mobile, 3D printing, or college project with AstrumPropel across Indore, Bengaluru, Bhopal, Chhatarpur, and Noida.',
   alternates: { canonical: '/contact' },
 };
 
 export default function ContactPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'Contact', url: `${SITE_CONFIG.url}/contact` },
+  ]);
+
   return (
-    <div className="pt-[65px]">
+    <div className="pt-[76px] sm:pt-[84px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
+      {/* Signal Map Hero Banner */}
+      <section className="relative overflow-hidden border-b border-[#00D6A0]/15 bg-[#020807] py-14 sm:py-20">
+        <SignalMapBackground />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020807] via-[#020807]/35 to-[#020807]/60"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold tracking-[0.26em] text-[#00D6A0] uppercase">
+              Connect With AstrumPropel
+            </p>
+            <h1 className="font-display mt-2.5 text-3xl leading-[1.06] font-semibold tracking-tight text-white sm:text-5xl">
+              Global Vision. <span className="text-emerald-glow">Direct Engineering Support.</span>
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-[#A5B8B1] sm:text-base">
+              Reach our teams across India for software, AI, robotics, PCB hardware, 3D printing,
+              store orders, and engineering college project guidance.
+            </p>
+          </div>
+
+          {/* Enriched Quick Contact Strip */}
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <a
+              href="tel:+916261478315"
+              className="glass-panel flex items-center gap-3 rounded-2xl border border-[#00D6A0]/20 p-4 transition hover:border-[#00D6A0]/55"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#00D6A0]/15 text-[#00D6A0]">
+                <FiPhone className="h-4.5 w-4.5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[10px] font-semibold tracking-wider text-[#00D6A0] uppercase">
+                  Call Direct
+                </span>
+                <span className="block truncate text-xs font-semibold text-white">
+                  +91 62614 78315
+                </span>
+                <span className="block truncate text-[11px] text-[#A5B8B1]">
+                  +91 74151 45429
+                </span>
+              </span>
+            </a>
+
+            <a
+              href="https://wa.me/916261478315?text=Hello%20AstrumPropel%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-panel flex items-center gap-3 rounded-2xl border border-[#25D366]/30 p-4 transition hover:border-[#25D366]/70"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/15 text-[#25D366]">
+                <FaWhatsapp className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[10px] font-semibold tracking-wider text-[#25D366] uppercase">
+                  WhatsApp
+                </span>
+                <span className="block truncate text-xs font-semibold text-white">
+                  Chat Now
+                </span>
+                <span className="block truncate text-[11px] text-[#A5B8B1]">
+                  Fast project reply
+                </span>
+              </span>
+            </a>
+
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="glass-panel flex items-center gap-3 rounded-2xl border border-[#00D6A0]/20 p-4 transition hover:border-[#00D6A0]/55"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#00D6A0]/15 text-[#00D6A0]">
+                <FiMail className="h-4.5 w-4.5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[10px] font-semibold tracking-wider text-[#00D6A0] uppercase">
+                  Email
+                </span>
+                <span className="block truncate text-xs font-semibold text-white">
+                  {SITE_CONFIG.email}
+                </span>
+                <span className="block truncate text-[11px] text-[#A5B8B1]">
+                  Quotes &amp; partnerships
+                </span>
+              </span>
+            </a>
+
+            <div className="glass-panel flex items-center gap-3 rounded-2xl border border-[#00D6A0]/20 p-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#00D6A0]/15 text-[#00D6A0]">
+                <FiMapPin className="h-4.5 w-4.5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[10px] font-semibold tracking-wider text-[#00D6A0] uppercase">
+                  5 India Hubs
+                </span>
+                <span className="block truncate text-xs font-semibold text-white">
+                  Indore · Bengaluru · Noida
+                </span>
+                <span className="block truncate text-[11px] text-[#A5B8B1]">
+                  Bhopal · Chhatarpur (MP)
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs">
+            <span className="inline-flex items-center gap-1.5 text-[#A5B8B1]">
+              <FiClock className="h-3.5 w-3.5 text-[#00D6A0]" />
+              Mon – Sat · 10:00 AM – 7:00 PM IST
+            </span>
+            <Link
+              href="/quote"
+              className="rounded-full bg-[#00D6A0] px-4 py-1.5 font-semibold text-[#020807] transition hover:bg-[#19e6b3]"
+            >
+              Request Detailed Quote &rarr;
+            </Link>
+            <Link
+              href="/college-projects"
+              className="rounded-full border border-[#00D6A0]/30 px-4 py-1.5 font-semibold text-[#00D6A0] transition hover:bg-[#00D6A0]/10"
+            >
+              College Project Support
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <ContactSection />
       <OfficeMapSection />
     </div>

@@ -105,7 +105,7 @@ export function ContactSection({ defaultService = '' }: { defaultService?: strin
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#A5B8B1]">
             Share your idea, technical challenge, or product roadmap. Every inquiry is stored
-            securely via our NestJS API and PostgreSQL database, with configurable Web3Forms and
+            securely via our NestJS API and MongoDB database, with configurable Web3Forms and
             Gmail notification workflows.
           </p>
 
