@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiChevronDown } from 'react-icons/fi';
 import { ParticleWordmark } from '@/components/ParticleWordmark';
-import { LiquidRippleCanvas } from '@/components/LiquidRippleCanvas';
+import Threads from '@/components/Threads';
 import SpecularButton from '@/components/SpecularButton';
 
 export function HeroSection() {
@@ -21,8 +21,29 @@ export function HeroSection() {
             'radial-gradient(ellipse 68% 48% at 50% 40%, rgba(0,214,160,0.14), transparent 68%)',
         }}
       />
-      {/* Free interactive liquid ripple simulation */}
-      <LiquidRippleCanvas />
+      {/* Interactive WebGL2 Threads Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Threads
+          color="#00d6a0"
+          accentColor="#0b5c4a"
+          lineCount={85}
+          thickness={0.65}
+          softness={1.25}
+          amplitude={1.6}
+          distance={0.42}
+          waves={1.05}
+          speed={0.55}
+          split={0.04}
+          fray={0.5}
+          angle={18}
+          taper={0.85}
+          brightness={1.35}
+          parting={0.22}
+          enableMouseInteraction
+          fade={0.18}
+          opacity={0.72}
+        />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#020807]"
