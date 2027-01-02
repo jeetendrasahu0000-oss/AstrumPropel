@@ -6,16 +6,16 @@ import { FiSun, FiMoon } from 'react-icons/fi';
 const STORAGE_KEY = 'astrumpropel_theme';
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      const initial: 'dark' | 'light' = saved === 'dark' ? 'dark' : 'light';
+      const initial: 'dark' | 'light' = saved === 'light' ? 'light' : 'dark';
       setTheme(initial);
       document.documentElement.setAttribute('data-theme', initial);
     } catch {
-      document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.setAttribute('data-theme', 'dark');
     }
   }, []);
 

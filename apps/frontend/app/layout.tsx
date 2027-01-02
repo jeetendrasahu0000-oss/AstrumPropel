@@ -97,7 +97,7 @@ export default function RootLayout({
   const ga4Id = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
 
   return (
-    <html lang="en" data-theme="light" className={outfit.variable}>
+    <html lang="en" data-theme="dark" className={outfit.variable}>
       <body className="font-sans bg-[#020807] text-white min-h-screen flex flex-col">
         <GoogleAnalytics measurementId={ga4Id} />
         {/* Global SVG Liquid Distortion Filter */}

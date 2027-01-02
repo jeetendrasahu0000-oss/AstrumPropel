@@ -31,7 +31,7 @@ function getServiceImage(slug: string, override?: string) {
 export function ServicesSection({ services }: { services: ServiceItem[] }) {
   const count = services.length;
   const [active, setActive] = useState(0);
-  const [isLight, setIsLight] = useState(true);
+  const [isLight, setIsLight] = useState(false);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
