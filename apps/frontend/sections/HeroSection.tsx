@@ -73,18 +73,33 @@ export function HeroSection() {
           <ParticleWordmark text="ASTRUMPROPEL" />
         </div>
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className={`mt-2 max-w-2xl text-balance rounded-2xl px-4 py-1.5 text-base font-medium leading-7 sm:mt-4 sm:text-lg sm:leading-8 ${
-            isLight ? 'bg-[#F4F7F5]/75 backdrop-blur-[3px]' : ''
+          className={`mt-2 max-w-2xl rounded-3xl px-6 py-4 backdrop-blur-md sm:mt-4 sm:px-8 sm:py-5 ${
+            isLight
+              ? 'border border-[#006b50]/12 bg-white/18 shadow-[0_8px_32px_rgba(4,36,30,0.06)]'
+              : 'border border-white/10 bg-white/[0.03] shadow-[0_8px_32px_rgba(0,0,0,0.25)]'
           }`}
-          style={{ color: isLight ? '#07241D' : 'rgba(255, 255, 255, 0.82)' }}
         >
-          We engineer intelligent products across IT, robotics, embedded hardware, AI and digital growth —
-          from first prototype to production scale.
-        </motion.p>
+          <p
+            className="font-display text-lg font-semibold tracking-tight sm:text-2xl"
+            style={{ color: isLight ? '#04241E' : '#FFFFFF' }}
+          >
+            Engineering What Moves{' '}
+            <span className={isLight ? 'text-[#007F5F]' : 'text-[#00D6A0]'}>
+              The Future Forward.
+            </span>
+          </p>
+          <p
+            className="mt-1.5 text-balance text-sm leading-relaxed sm:text-base"
+            style={{ color: isLight ? '#183C33' : 'rgba(226, 236, 233, 0.82)' }}
+          >
+            From custom software and AI automation to robotics, PCB hardware, and digital growth —
+            built from first prototype to production scale.
+          </p>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
