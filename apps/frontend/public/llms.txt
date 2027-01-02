@@ -47,3 +47,40 @@ Primary operations are in Bengaluru, Karnataka, with delivery teams in Noida and
 ## Optional
 
 - [Sitemap](https://astrumpropel.com/sitemap.xml): XML sitemap of public pages.
+
+## SEO Service
+
+- [SEO Services – Improve Your Google Rankings with Astrum Propel](https://astrumpropel.com/services/seo-services): Search engine optimisation services to improve Google rankings, organic traffic and enquiries.
+
+## Blog Articles
+
+- [How AI and Robotics Are Transforming Indian Manufacturing](https://astrumpropel.com/blog/how-ai-and-robotics-are-transforming-indian-manufacturing): How AI-powered robots, computer vision and predictive maintenance are reshaping Indian factories.
+- [Custom Software vs SaaS: What Indian Businesses Should Choose](https://astrumpropel.com/blog/custom-software-vs-saas-what-indian-businesses-should-choose): Cost, control and scalability compared for Indian startups and MSMEs.
+- [Digital Marketing Strategies That Actually Work for Tech Companies](https://astrumpropel.com/blog/digital-marketing-strategies-that-actually-work-for-tech-companies): Content, SEO and LinkedIn strategies that generate qualified B2B leads.
+- [PCB Design Mistakes That Cost Startups Time and Money](https://astrumpropel.com/blog/pcb-design-mistakes-that-cost-startups-time-and-money): Common PCB design errors and how to avoid extra board spins.
+- [Cloud Migration Checklist for Growing Companies](https://astrumpropel.com/blog/cloud-migration-checklist-for-growing-companies): A practical checklist for moving applications and data to the cloud.
+- [AI Chatbots for Customer Support: Implementation Guide](https://astrumpropel.com/blog/ai-chatbots-for-customer-support-implementation-guide): How to plan, build and measure an AI customer-support chatbot.
+
+## Project Case Studies
+
+- [Autonomous Warehouse Navigation System](https://astrumpropel.com/projects/autonomous-warehouse-navigation-system): Autonomous mobile robots for warehouse navigation and material movement.
+- [Smart Factory IoT Monitoring Platform](https://astrumpropel.com/projects/smart-factory-iot-monitoring-platform): IoT monitoring for factory machines, energy and production lines.
+- [AI-Powered Quality Inspection](https://astrumpropel.com/projects/ai-powered-quality-inspection): Computer-vision quality inspection for manufacturing.
+- [Enterprise ERP & CRM Suite](https://astrumpropel.com/projects/enterprise-erp-crm-suite): Custom ERP and CRM software for enterprise operations.
+- [Precision Agriculture Drone System](https://astrumpropel.com/projects/precision-agriculture-drone-system): Drone-based crop monitoring for precision agriculture.
+- [EdTech Learning Management Platform](https://astrumpropel.com/projects/edtech-learning-management-platform): Learning management platform for education providers.
+
+## Store Products
+
+- [Arduino Uno R3 Development Board](https://astrumpropel.com/store/arduino-uno-r3-development-board): Arduino Uno R3 development board.
+- [Raspberry Pi 5 (8GB RAM)](https://astrumpropel.com/store/raspberry-pi-5-8gb-ram): Raspberry Pi 5 single-board computer with 8GB RAM.
+- [ESP32 WiFi + Bluetooth Development Board](https://astrumpropel.com/store/esp32-wifi-bluetooth-development-board): ESP32 development board with WiFi and Bluetooth.
+- [HC-SR04 Ultrasonic Distance Sensor](https://astrumpropel.com/store/hc-sr04-ultrasonic-distance-sensor): Ultrasonic distance sensor module.
+- [SG90 Micro Servo Motor (9g)](https://astrumpropel.com/store/sg90-micro-servo-motor-9g): 9g micro servo motor.
+- [L298N Motor Driver Module](https://astrumpropel.com/store/l298n-motor-driver-module): Dual H-bridge motor driver module.
+- [DHT22 Temperature & Humidity Sensor](https://astrumpropel.com/store/dht22-temperature-humidity-sensor): Digital temperature and humidity sensor.
+- [MPU6050 Gyroscope & Accelerometer Module](https://astrumpropel.com/store/mpu6050-gyroscope-accelerometer-module): Six-axis gyroscope and accelerometer module.
+- [18650 Li-Ion Battery 3.7V 2600mAh](https://astrumpropel.com/store/18650-li-ion-battery-3-7v-2600mah): Rechargeable 18650 lithium-ion battery.
+- [Breadboard 830 Points + Jumper Wires Kit](https://astrumpropel.com/store/breadboard-830-points-jumper-wires-kit): 830-point breadboard with jumper wires.
+- [Arduino Starter Kit - Complete Beginner Set](https://astrumpropel.com/store/arduino-starter-kit-complete-beginner-set): Complete Arduino starter kit for beginners.
+- [Raspberry Pi Pico W](https://astrumpropel.com/store/raspberry-pi-pico-w): Raspberry Pi Pico W microcontroller board with wireless connectivity.
