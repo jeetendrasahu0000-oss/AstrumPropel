@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { FiMail, FiPhone, FiMapPin, FiSend, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
+import { useRef, useState } from 'react';
+import { FiMail, FiPhone, FiMapPin, FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
+import FoldSend from '@/components/FoldSend';
 import { DEFAULT_SERVICES } from '@/lib/data';
 import { SITE_CONFIG } from '@/lib/seo';
 import { trackEvent } from '@/lib/analytics';
@@ -26,6 +27,7 @@ export function ContactSection({ defaultService = '' }: { defaultService?: strin
     website: '', // honeypot
   });
 
+  const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
 
@@ -35,8 +37,15 @@ export function ContactSection({ defaultService = '' }: { defaultService?: strin
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const validateForm = () => {
+    if (formRef.current && !formRef.current.checkValidity()) {
+      formRef.current.reportValidity();
+      return false;
+    }
+    return true;
+  };
+
+  const submitInquiry = async () => {
     setStatus('submitting');
     setFeedback('');
 
@@ -81,7 +90,14 @@ export function ContactSection({ defaultService = '' }: { defaultService?: strin
           ? error.message
           : 'Could not reach the server. Please verify the backend API is running or email us directly.',
       );
+      throw error;
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    await submitInquiry().catch(() => {});
   };
 
   return (
@@ -170,6 +186,7 @@ export function ContactSection({ defaultService = '' }: { defaultService?: strin
         {/* Right Form */}
         <div className="lg:col-span-7">
           <form
+            ref={formRef}
             onSubmit={handleSubmit}
             className="glass-panel space-y-5 rounded-3xl p-6 sm:p-9"
           >
@@ -324,14 +341,29 @@ export function ContactSection({ defaultService = '' }: { defaultService?: strin
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={status === 'submitting'}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#00D6A0] px-7 py-3.5 text-sm font-semibold text-[#020807] shadow-[0_0_28px_rgba(0,214,160,0.28)] transition hover:bg-[#19e6b3] disabled:opacity-60"
-            >
-              <FiSend className="h-4 w-4" />
-              <span>{status === 'submitting' ? 'Sending Inquiry...' : 'Send Project Inquiry'}</span>
-            </button>
+            <div className="flex flex-col items-start justify-between gap-3 pt-1 sm:flex-row sm:items-center">
+              <FoldSend
+                onBeforeSend={validateForm}
+                onSend={submitInquiry}
+                label="Send Project Inquiry"
+                pendingLabel="Sending"
+                successLabel="Sent"
+                retryLabel="Try again"
+                background="#04241E"
+                color="#FAFAFA"
+                successColor="#00D6A0"
+                errorColor="#f29b91"
+                width={220}
+                height={52}
+                radius={16}
+                foldDuration={480}
+                flightDuration={570}
+                resetDelay={1700}
+              />
+              <span className="text-xs text-[#A5B8B1]/75">
+                Typically replies within 1 business day.
+              </span>
+            </div>
           </form>
         </div>
       </div>
