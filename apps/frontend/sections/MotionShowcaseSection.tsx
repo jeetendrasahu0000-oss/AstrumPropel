@@ -88,8 +88,8 @@ export function MotionShowcaseSection() {
           </p>
         </div>
 
-        {/* 5. Gallery Stretch + 8. Gray (grayscale → full color on hover/active) */}
-        <div className="mt-10 flex h-[280px] gap-2.5 sm:h-[320px] sm:gap-3.5">
+        {/* 5. Gallery Stretch (Desktop) / Clean 2x2 Grid (Mobile) + 8. Gray reveal */}
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:flex sm:h-[320px] sm:gap-3.5">
           {GALLERY_ITEMS.map((item, idx) => {
             const expanded = activePanel === idx;
             return (
@@ -98,32 +98,45 @@ export function MotionShowcaseSection() {
                 href={item.href}
                 onMouseEnter={() => setActivePanel(idx)}
                 onFocus={() => setActivePanel(idx)}
-                className={`group relative overflow-hidden rounded-3xl border border-[#00D6A0]/20 bg-[#041512] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  expanded ? 'flex-[3.2]' : 'flex-1'
+                className={`group relative h-[160px] overflow-hidden rounded-2xl border border-[#00D6A0]/25 bg-[#041512] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-full sm:rounded-3xl ${
+                  expanded ? 'sm:flex-[3.2]' : 'sm:flex-1'
                 }`}
               >
                 <Image
                   src={item.img}
                   alt={item.title}
                   fill
-                  sizes="(max-width: 768px) 60vw, 40vw"
+                  sizes="(max-width: 640px) 50vw, 40vw"
                   className={`object-cover object-center transition-all duration-700 ${
                     expanded
                       ? 'scale-105 grayscale-0'
-                      : 'grayscale contrast-110 group-hover:grayscale-0'
+                      : 'grayscale-0 sm:grayscale sm:contrast-110 sm:group-hover:grayscale-0'
                   }`}
                 />
+                {/* Explicit dark gradient scrim so text stays readable in both Light & Dark themes */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#020807]/90 via-[#020807]/25 to-transparent"
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to top, rgba(2, 8, 7, 0.90) 0%, rgba(2, 8, 7, 0.30) 55%, rgba(2, 8, 7, 0) 100%)',
+                  }}
                 />
-                <div className="absolute right-0 bottom-0 left-0 p-4 sm:p-5">
-                  <h3 className="font-display text-sm font-semibold text-white sm:text-lg">
+                <div className="absolute right-0 bottom-0 left-0 p-3.5 sm:p-5">
+                  <h3
+                    style={{ color: '#FFFFFF' }}
+                    className="font-display text-sm font-semibold leading-tight sm:text-lg"
+                  >
                     {item.title}
                   </h3>
-                  {expanded && (
-                    <p className="mt-1 hidden text-xs text-[#A5B8B1] sm:block">{item.desc}</p>
-                  )}
+                  <p
+                    style={{ color: '#D1E3DC' }}
+                    className={`mt-1 text-[11px] leading-snug sm:text-xs ${
+                      expanded ? 'block' : 'block sm:hidden'
+                    }`}
+                  >
+                    {item.desc}
+                  </p>
                 </div>
               </Link>
             );
