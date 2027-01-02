@@ -4,6 +4,7 @@ import { FiArrowRight } from 'react-icons/fi';
 import { GlassCard } from '@/components/GlassCard';
 import { ServiceIcon } from '@/components/ServiceIcon';
 import { ContactSection } from '@/sections/ContactSection';
+import { SITE_CONFIG, buildBreadcrumbJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Solutions',
@@ -44,8 +45,17 @@ const SOLUTIONS = [
 ];
 
 export default function SolutionsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'Solutions', url: `${SITE_CONFIG.url}/solutions` },
+  ]);
+
   return (
     <div className="pt-28">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="relative bg-[#020807] pb-20">
         <div
           aria-hidden="true"

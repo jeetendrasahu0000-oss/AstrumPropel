@@ -3,6 +3,7 @@ import { getServices } from '@/lib/api';
 import { ServicesSection } from '@/sections/ServicesSection';
 import { ProcessSection } from '@/sections/ProcessSection';
 import { ContactSection } from '@/sections/ContactSection';
+import { SITE_CONFIG, buildBreadcrumbJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -13,9 +14,17 @@ export const metadata: Metadata = {
 
 export default async function ServicesPage() {
   const services = await getServices();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'Services', url: `${SITE_CONFIG.url}/services` },
+  ]);
 
   return (
     <div className="pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <ServicesSection services={services} />
       <ProcessSection />
       <ContactSection />

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
 import { ProcessSection } from '@/sections/ProcessSection';
 import { ContactSection } from '@/sections/ContactSection';
+import { SITE_CONFIG, buildBreadcrumbJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'How We Work',
@@ -13,8 +14,17 @@ export const metadata: Metadata = {
 };
 
 export default function HowWeWorkPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'How We Work', url: `${SITE_CONFIG.url}/how-we-work` },
+  ]);
+
   return (
-    <div className="pt-[65px]">
+    <div className="pt-[76px] sm:pt-[84px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero Banner with Professional Visual */}
       <section className="relative overflow-hidden bg-[#020807] py-20 sm:py-28">
         <div

@@ -4,6 +4,7 @@ import { WhyChooseUsSection } from '@/sections/WhyChooseUsSection';
 import { ProcessSection } from '@/sections/ProcessSection';
 import { GlassCard } from '@/components/GlassCard';
 import { ContactSection } from '@/sections/ContactSection';
+import { SITE_CONFIG, buildBreadcrumbJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -32,8 +33,17 @@ const CORE_VALUES = [
 ];
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'About', url: `${SITE_CONFIG.url}/about` },
+  ]);
+
   return (
     <div className="pt-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <AboutSection compact={false} />
 
       <section className="bg-[#020807] py-20">

@@ -99,6 +99,20 @@ export default async function ProjectDetailPage({
                 </span>
               ))}
             </div>
+            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+              <Link
+                href="/quote"
+                className="inline-flex items-center rounded-full bg-[#00D6A0] px-6 py-2.5 text-sm font-semibold text-[#020807] transition hover:bg-[#19e6b3]"
+              >
+                Request Similar Build &rarr;
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center rounded-full border border-[#00D6A0]/35 px-5 py-2.5 text-sm font-semibold text-[#00D6A0] transition hover:bg-[#00D6A0]/10"
+              >
+                Explore Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>

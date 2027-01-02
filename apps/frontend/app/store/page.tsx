@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StoreClient, StoreProductItem } from '@/components/StoreClient';
-import { SITE_CONFIG } from '@/lib/seo';
+import { SITE_CONFIG, buildBreadcrumbJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Robotics & Electronics Store',
@@ -25,9 +25,17 @@ async function fetchStoreProducts(): Promise<StoreProductItem[]> {
 
 export default async function StorePage() {
   const products = await fetchStoreProducts();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'Robotics Store', url: `${SITE_CONFIG.url}/store` },
+  ]);
 
   return (
     <section className="min-h-screen bg-[#020807] pt-28 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
