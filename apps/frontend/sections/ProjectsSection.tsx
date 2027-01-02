@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowUpRight, FiSearch } from 'react-icons/fi';
 import { GlassCard } from '@/components/GlassCard';
+import LiquidDrag from '@/components/LiquidDrag';
 import { PROJECT_CATEGORIES, ProjectItem } from '@/lib/data';
 
 const PROJECT_IMAGES: Record<string, string> = {
@@ -68,6 +69,31 @@ export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
             <span>Explore full portfolio</span>
             <FiArrowUpRight className="h-4 w-4" />
           </Link>
+        </div>
+
+        {/* Interactive WebGL2 Liquid Drag Showcase */}
+        <div className="mt-8 overflow-hidden rounded-3xl border border-[#00D6A0]/25 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
+          <div className="h-[280px] sm:h-[380px] lg:h-[440px]">
+            <LiquidDrag
+              initialIndex={0}
+              duration={0.85}
+              dragSensitivity={1}
+              distortion={1}
+              dispersion={1}
+              shine={1}
+              titleSize={0.95}
+              imageSize={1.0}
+              rotateImages={false}
+              fontFamily="Outfit, system-ui, sans-serif"
+              fontWeight={600}
+              maxDpr={2}
+              draggable
+              keyboard
+              showArrows
+              loop
+              ariaLabel="Featured engineering showcase"
+            />
+          </div>
         </div>
 
         {/* Search + Category Filters */}
