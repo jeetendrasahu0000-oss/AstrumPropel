@@ -9,28 +9,28 @@ const DEFAULT_ITEMS = [
     image: '/images/services/robotics.webp',
     background: '#d8ede6',
     color: '#062c22',
-    imageScale: 1.12
+    imageScale: 1.28
   },
   {
     title: 'PCB Design',
     image: '/images/services/pcb-design.webp',
     background: '#e6ecea',
     color: '#0f172a',
-    imageScale: 1.1
+    imageScale: 1.26
   },
   {
     title: 'AI Systems',
     image: '/images/services/artificial-intelligence.webp',
     background: '#d2e6df',
     color: '#042f2e',
-    imageScale: 1.12
+    imageScale: 1.28
   },
   {
     title: 'Web & SaaS',
     image: '/images/services/web-development.webp',
     background: '#e9eef0',
     color: '#1e293b',
-    imageScale: 1.1
+    imageScale: 1.26
   }
 ];
 
@@ -67,22 +67,22 @@ vec3 layer(sampler2D tex, vec2 p, float split, vec3 base) {
 
 vec3 slide(vec2 p, float offset, vec3 bg, sampler2D title, sampler2D product, vec3 metrics, float split) {
   float scale = min(1.0, aspect / 1.9);
-  float unit = min(1.0, aspect * 0.8);
+  float unit = min(1.0, aspect * 0.85);
   vec2 light = (p - vec2(0.5 - offset * 0.2, 0.30)) * vec2(aspect, 1.0);
   vec3 color = bg + 0.094 * exp(-2.55 * dot(light, light));
 
-  vec2 t = (p - vec2(0.5 - offset * 0.2422, 0.205 + 0.05 * (1.0 - scale) + 0.084 * abs(offset))) * vec2(aspect, 1.0);
-  t.y += 0.07 * offset * t.x;
-  float textWidth = min(0.26 * scale * metrics.x, 0.82 * aspect) * sizes.x;
+  vec2 t = (p - vec2(0.5 - offset * 0.2422, 0.145 + 0.03 * (1.0 - scale) + 0.07 * abs(offset))) * vec2(aspect, 1.0);
+  t.y += 0.06 * offset * t.x;
+  float textWidth = min(0.18 * scale * metrics.x, 0.72 * aspect) * sizes.x;
   vec2 q = t / max(0.001, textWidth) * vec2(1.0, metrics.y) + 0.5;
   color = layer(title, q, split / max(0.001, textWidth), color);
 
-  vec2 i = (p - vec2(0.5 - offset * 0.26, 0.59 + 0.02 * (1.0 - scale))) * vec2(aspect, 1.0);
+  vec2 i = (p - vec2(0.5 - offset * 0.26, 0.565 + 0.02 * (1.0 - scale))) * vec2(aspect, 1.0);
   if (rotateImages) {
     float a = offset * 0.52;
     i = mat2(cos(a), -0.74 * sin(a), 1.35 * sin(a), cos(a)) * i;
   }
-  float side = max(0.001, 1.094 * unit * sizes.y * metrics.z);
+  float side = max(0.001, 1.36 * unit * sizes.y * metrics.z);
   return layer(product, i / side + 0.5, split / side, color);
 }
 
@@ -229,21 +229,42 @@ function createRenderer(canvas, items, refresh) {
     image.crossOrigin = 'anonymous';
     image.decoding = 'async';
     image.onload = () => {
-      const side = Math.round(clamp(canvas.width * 1.25, 768, 1280));
+      const side = Math.round(clamp(canvas.width * 1.35, 860, 1440));
       buffer.width = buffer.height = side;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, side, side);
-      const scale = (0.72 * side) / Math.max(image.naturalWidth, image.naturalHeight * 1.35);
+      const scale = (0.9 * side) / Math.max(image.naturalWidth, image.naturalHeight * 1.15);
       const w = image.naturalWidth * scale;
       const h = image.naturalHeight * scale;
+      const x = (side - w) / 2;
+      const y = (side - h) / 2;
+      const r = Math.min(w, h) * 0.05;
+      const traceRoundRect = () => {
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(x, y, w, h, r);
+        } else {
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+      };
+      ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.28)';
-      ctx.shadowBlur = side * 0.045;
-      ctx.shadowOffsetY = side * 0.024;
-      ctx.drawImage(image, (side - w) / 2, (side - h) / 2, w, h);
-      ctx.shadowBlur = side * 0.012;
-      ctx.shadowOffsetY = side * 0.013;
-      ctx.shadowColor = 'rgba(0,0,0,0.18)';
-      ctx.drawImage(image, (side - w) / 2, (side - h) / 2, w, h);
+      ctx.shadowBlur = side * 0.04;
+      ctx.shadowOffsetY = side * 0.02;
+      ctx.fillStyle = '#062c22';
+      traceRoundRect();
+      ctx.fill();
+      ctx.restore();
+      ctx.save();
+      traceRoundRect();
+      ctx.clip();
+      ctx.drawImage(image, x, y, w, h);
+      ctx.restore();
       upload(entry.product);
       entry.ready = true;
       refresh();

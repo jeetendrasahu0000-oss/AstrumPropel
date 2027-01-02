@@ -73,7 +73,7 @@ export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
 
         {/* Interactive WebGL2 Liquid Drag Showcase */}
         <div className="mt-8 overflow-hidden rounded-3xl border border-[#00D6A0]/25 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
-          <div className="h-[280px] sm:h-[380px] lg:h-[440px]">
+          <div className="h-[340px] sm:h-[440px] lg:h-[540px]">
             <LiquidDrag
               initialIndex={0}
               duration={0.85}
@@ -81,8 +81,8 @@ export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
               distortion={1}
               dispersion={1}
               shine={1}
-              titleSize={0.95}
-              imageSize={1.0}
+              titleSize={0.88}
+              imageSize={1.18}
               rotateImages={false}
               fontFamily="Outfit, system-ui, sans-serif"
               fontWeight={600}
