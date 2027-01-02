@@ -1,198 +1,291 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
 interface Hub {
   name: string;
-  x: number;
-  y: number;
+  x: number; // normalized 0..1
+  y: number; // normalized 0..1
   primary?: boolean;
   label?: boolean;
 }
 
-// Accurate normalized continent polygons on a 1000x460 equirectangular world map
-const CONTINENTS: string[] = [
+// Accurate normalized world continent polygons (0..1 equirectangular space)
+const CONTINENT_POLYS: Array<Array<[number, number]>> = [
   // North America
-  'M 95,85 L 130,68 L 190,62 L 250,74 L 285,105 L 270,130 L 295,148 L 272,175 L 250,192 L 222,190 L 210,218 L 232,240 L 205,236 L 178,210 L 145,175 L 118,140 L 90,115 Z',
+  [
+    [0.09, 0.2], [0.14, 0.14], [0.22, 0.13], [0.28, 0.17], [0.3, 0.24],
+    [0.27, 0.3], [0.3, 0.35], [0.26, 0.42], [0.23, 0.44], [0.21, 0.5],
+    [0.24, 0.54], [0.2, 0.53], [0.17, 0.46], [0.13, 0.36], [0.09, 0.27],
+  ],
   // Greenland
-  'M 315,42 L 368,36 L 385,68 L 352,92 L 320,76 Z',
+  [[0.32, 0.09], [0.38, 0.08], [0.4, 0.15], [0.35, 0.2], [0.32, 0.16]],
   // South America
-  'M 235,252 L 275,248 L 322,276 L 336,315 L 308,362 L 282,418 L 260,425 L 252,378 L 236,332 L 226,285 Z',
+  [
+    [0.235, 0.56], [0.28, 0.55], [0.33, 0.62], [0.34, 0.72], [0.31, 0.82],
+    [0.285, 0.92], [0.26, 0.93], [0.25, 0.82], [0.235, 0.72], [0.225, 0.63],
+  ],
   // Europe
-  'M 455,95 L 490,78 L 542,74 L 580,92 L 575,126 L 542,140 L 512,148 L 486,158 L 458,146 L 448,120 Z',
-  // UK & Ireland
-  'M 442,108 L 454,104 L 456,122 L 444,124 Z',
+  [
+    [0.445, 0.21], [0.49, 0.16], [0.55, 0.16], [0.585, 0.2], [0.58, 0.28],
+    [0.545, 0.32], [0.5, 0.34], [0.465, 0.35], [0.445, 0.31], [0.438, 0.26],
+  ],
   // Africa
-  'M 452,172 L 505,164 L 558,176 L 585,205 L 602,242 L 582,295 L 556,352 L 525,382 L 496,358 L 482,300 L 455,260 L 434,225 L 438,195 Z',
-  // Madagascar
-  'M 594,322 L 606,316 L 608,354 L 594,358 Z',
-  // Asia (incl. Middle East & India)
-  'M 575,92 L 640,66 L 730,62 L 825,74 L 900,98 L 910,136 L 860,158 L 835,195 L 800,228 L 775,255 L 748,268 L 725,252 L 706,294 L 688,302 L 672,262 L 645,252 L 615,244 L 592,220 L 576,184 L 568,148 Z',
+  [
+    [0.45, 0.38], [0.51, 0.36], [0.565, 0.39], [0.59, 0.46], [0.61, 0.54],
+    [0.585, 0.66], [0.555, 0.78], [0.525, 0.84], [0.495, 0.79], [0.48, 0.66],
+    [0.455, 0.56], [0.43, 0.48], [0.435, 0.42],
+  ],
+  // Asia + Middle East + India
+  [
+    [0.575, 0.2], [0.64, 0.14], [0.74, 0.13], [0.84, 0.16], [0.915, 0.22],
+    [0.92, 0.31], [0.87, 0.36], [0.845, 0.44], [0.805, 0.51], [0.775, 0.58],
+    [0.745, 0.59], [0.725, 0.55], [0.706, 0.66], [0.688, 0.68], [0.672, 0.58],
+    [0.642, 0.56], [0.61, 0.54], [0.59, 0.48], [0.572, 0.39], [0.568, 0.31],
+  ],
   // Japan
-  'M 862,162 L 876,152 L 882,174 L 866,188 Z',
-  // Southeast Asia / Indonesia
-  'M 762,286 L 792,292 L 818,308 L 788,314 L 760,302 Z',
-  'M 822,302 L 856,306 L 848,318 L 818,312 Z',
+  [[0.865, 0.36], [0.882, 0.33], [0.89, 0.39], [0.87, 0.42]],
+  // Indonesia / SE Asia islands
+  [[0.76, 0.64], [0.80, 0.65], [0.825, 0.69], [0.79, 0.7], [0.76, 0.68]],
   // Australia
-  'M 790,342 L 848,332 L 892,356 L 900,398 L 864,418 L 812,408 L 782,378 Z',
-  // New Zealand
-  'M 922,408 L 936,396 L 934,422 L 920,428 Z',
+  [
+    [0.79, 0.76], [0.85, 0.74], [0.9, 0.79], [0.905, 0.88], [0.865, 0.92],
+    [0.81, 0.9], [0.78, 0.84],
+  ],
 ];
 
 const HUBS: Hub[] = [
-  { name: 'Bengaluru', x: 694, y: 282, primary: true, label: true },
-  { name: 'Indore', x: 682, y: 244, primary: true, label: true },
-  { name: 'Noida', x: 690, y: 218, primary: true, label: true },
-  { name: 'Bhopal', x: 692, y: 242 },
-  { name: 'Chhatarpur', x: 702, y: 236 },
-  { name: 'Dubai', x: 616, y: 234, label: true },
-  { name: 'Singapore', x: 774, y: 298, label: true },
-  { name: 'London', x: 454, y: 118, label: true },
-  { name: 'New York', x: 262, y: 158, label: true },
-  { name: 'San Francisco', x: 145, y: 168 },
-  { name: 'Tokyo', x: 868, y: 170, label: true },
-  { name: 'Sydney', x: 882, y: 394, label: true },
+  { name: 'Bengaluru', x: 0.694, y: 0.625, primary: true, label: true },
+  { name: 'Indore', x: 0.682, y: 0.545, primary: true, label: true },
+  { name: 'Noida', x: 0.69, y: 0.485, primary: true, label: true },
+  { name: 'Bhopal', x: 0.692, y: 0.54 },
+  { name: 'Chhatarpur', x: 0.702, y: 0.525 },
+  { name: 'Dubai', x: 0.616, y: 0.515, label: true },
+  { name: 'Singapore', x: 0.774, y: 0.66, label: true },
+  { name: 'London', x: 0.456, y: 0.255, label: true },
+  { name: 'New York', x: 0.262, y: 0.35, label: true },
+  { name: 'Tokyo', x: 0.872, y: 0.375, label: true },
+  { name: 'Sydney', x: 0.882, y: 0.865, label: true },
 ];
 
-const ARCS: Array<{ from: [number, number]; to: [number, number]; delay: number }> = [
-  { from: [694, 282], to: [454, 118], delay: 0 },
-  { from: [694, 282], to: [774, 298], delay: 0.7 },
-  { from: [690, 218], to: [616, 234], delay: 1.3 },
-  { from: [690, 218], to: [868, 170], delay: 1.9 },
-  { from: [682, 244], to: [262, 158], delay: 0.4 },
-  { from: [694, 282], to: [882, 394], delay: 1.5 },
-  { from: [454, 118], to: [262, 158], delay: 2.3 },
-  { from: [774, 298], to: [868, 170], delay: 2.8 },
+const ARC_LINKS: Array<[number, number]> = [
+  [0, 7], // Bengaluru -> London
+  [0, 6], // Bengaluru -> Singapore
+  [2, 5], // Noida -> Dubai
+  [2, 9], // Noida -> Tokyo
+  [1, 8], // Indore -> New York
+  [0, 10], // Bengaluru -> Sydney
+  [7, 8], // London -> New York
+  [6, 9], // Singapore -> Tokyo
 ];
 
-function buildArcPath([x1, y1]: [number, number], [x2, y2]: [number, number]) {
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  const dist = Math.hypot(x2 - x1, y2 - y1);
-  const cy = Math.max(12, my - dist * 0.26);
-  return `M ${x1} ${y1} Q ${mx} ${cy} ${x2} ${y2}`;
+function pointInPoly(px: number, py: number, poly: Array<[number, number]>) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    const intersect =
+      yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function isLand(px: number, py: number) {
+  for (const poly of CONTINENT_POLYS) {
+    if (pointInPoly(px, py, poly)) return true;
+  }
+  return false;
+}
+
+function quadPoint(
+  t: number,
+  x0: number,
+  y0: number,
+  cx: number,
+  cy: number,
+  x1: number,
+  y1: number,
+): [number, number] {
+  const mt = 1 - t;
+  return [
+    mt * mt * x0 + 2 * mt * t * cx + t * t * x1,
+    mt * mt * y0 + 2 * mt * t * cy + t * t * y1,
+  ];
 }
 
 export function SignalMapBackground() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    let dots: Array<[number, number]> = [];
+
+    const buildDots = () => {
+      dots = [];
+      const cols = Math.max(58, Math.min(96, Math.round(width / 15)));
+      const rows = Math.max(26, Math.min(44, Math.round(height / 14)));
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const nx = (c + 0.5) / cols;
+          const ny = (r + 0.5) / rows;
+          if (isLand(nx, ny)) {
+            dots.push([nx * width, ny * height]);
+          }
+        }
+      }
+    };
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildDots();
+    };
+
+    const draw = (time: number) => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Crisp dotted continents (high contrast on both Light & Dark themes)
+      ctx.fillStyle = isLight ? 'rgba(5, 150, 105, 0.38)' : 'rgba(0, 214, 160, 0.42)';
+      const dotR = width < 640 ? 1.65 : 2.15;
+      for (let i = 0; i < dots.length; i++) {
+        const [dx, dy] = dots[i];
+        ctx.beginPath();
+        ctx.arc(dx, dy, dotR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Signal arcs & travelling luminous pulses
+      const tSec = time * 0.001;
+      for (let i = 0; i < ARC_LINKS.length; i++) {
+        const [fromIdx, toIdx] = ARC_LINKS[i];
+        const a = HUBS[fromIdx];
+        const b = HUBS[toIdx];
+        const x0 = a.x * width;
+        const y0 = a.y * height;
+        const x1 = b.x * width;
+        const y1 = b.y * height;
+        const mx = (x0 + x1) / 2;
+        const dist = Math.hypot(x1 - x0, y1 - y0);
+        const cy = Math.max(14, (y0 + y1) / 2 - dist * 0.25);
+
+        // Static dashed arc guide
+        ctx.save();
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(mx, cy, x1, y1);
+        ctx.strokeStyle = isLight ? 'rgba(4, 120, 87, 0.32)' : 'rgba(0, 214, 160, 0.26)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+        ctx.restore();
+
+        // Moving signal comet
+        if (!reduceMotion) {
+          const progress = (tSec * 0.28 + i * 0.21) % 1;
+          const tailStart = Math.max(0, progress - 0.16);
+
+          ctx.beginPath();
+          const steps = 16;
+          for (let s = 0; s <= steps; s++) {
+            const st = tailStart + (progress - tailStart) * (s / steps);
+            const [px, py] = quadPoint(st, x0, y0, mx, cy, x1, y1);
+            if (s === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = isLight ? '#059669' : '#00D6A0';
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Glowing head dot
+          const [hx, hy] = quadPoint(progress, x0, y0, mx, cy, x1, y1);
+          ctx.beginPath();
+          ctx.arc(hx, hy, 4, 0, Math.PI * 2);
+          ctx.fillStyle = isLight ? '#047857' : '#A7F3D0';
+          ctx.fill();
+        }
+      }
+
+      // 3. Pulsing city hub nodes & labels
+      for (let i = 0; i < HUBS.length; i++) {
+        const hub = HUBS[i];
+        const hx = hub.x * width;
+        const hy = hub.y * height;
+
+        if (!reduceMotion) {
+          const pulse = ((tSec * 0.65 + i * 0.17) % 1);
+          const pr = (hub.primary ? 6 : 4) + pulse * (hub.primary ? 18 : 11);
+          ctx.beginPath();
+          ctx.arc(hx, hy, pr, 0, Math.PI * 2);
+          ctx.strokeStyle = isLight
+            ? `rgba(5, 150, 105, ${((1 - pulse) * 0.7).toFixed(3)})`
+            : `rgba(0, 214, 160, ${((1 - pulse) * 0.75).toFixed(3)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(hx, hy, hub.primary ? 4.8 : 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = hub.primary ? '#047857' : isLight ? '#059669' : '#00D6A0';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = isLight ? '#FFFFFF' : '#020807';
+        ctx.stroke();
+
+        if (hub.label && width >= 520) {
+          ctx.font = '600 10px Outfit, system-ui, sans-serif';
+          ctx.fillStyle = isLight ? 'rgba(6, 78, 59, 0.85)' : 'rgba(209, 250, 229, 0.85)';
+          const rightSide = hub.x > 0.82;
+          ctx.textAlign = rightSide ? 'right' : 'left';
+          const yOff = hub.name === 'Noida' ? -6 : hub.name === 'Bengaluru' ? 14 : 4;
+          ctx.fillText(hub.name, hx + (rightSide ? -8 : 8), hy + yOff);
+        }
+      }
+
+      if (!reduceMotion && !document.hidden) {
+        rafId = window.requestAnimationFrame(draw);
+      } else if (!reduceMotion) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+    draw(0);
+    if (!reduceMotion) {
+      rafId = window.requestAnimationFrame(draw);
+    }
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
   return (
-    <div
+    <canvas
+      ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
-      <svg
-        viewBox="0 0 1000 460"
-        preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
-      >
-        <defs>
-          {/* Crisp dotted fill inside every continent */}
-          <pattern id="world-dot-pattern" width="10" height="10" patternUnits="userSpaceOnUse">
-            <circle cx="3" cy="3" r="2.1" fill="#00A87E" fillOpacity="0.48" />
-          </pattern>
-          <clipPath id="world-continents-clip">
-            {CONTINENTS.map((d, i) => (
-              <path key={i} d={d} />
-            ))}
-          </clipPath>
-          {/* Faint background ocean grid */}
-          <pattern id="ocean-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="0.8" fill="#00A87E" fillOpacity="0.16" />
-          </pattern>
-        </defs>
-
-        {/* Subtle ocean grid */}
-        <rect width="1000" height="460" fill="url(#ocean-grid)" />
-
-        {/* Subtle continent outline glow */}
-        <g fill="rgba(0, 168, 126, 0.08)" stroke="rgba(0, 168, 126, 0.22)" strokeWidth="1">
-          {CONTINENTS.map((d, i) => (
-            <path key={i} d={d} />
-          ))}
-        </g>
-
-        {/* Dotted World Map continents */}
-        <rect
-          width="1000"
-          height="460"
-          fill="url(#world-dot-pattern)"
-          clipPath="url(#world-continents-clip)"
-        />
-
-        {/* Animated arcing signal beams */}
-        {ARCS.map((arc, idx) => {
-          const d = buildArcPath(arc.from, arc.to);
-          return (
-            <g key={idx}>
-              <path
-                d={d}
-                fill="none"
-                stroke="#00A87E"
-                strokeOpacity="0.28"
-                strokeWidth="1.25"
-                strokeDasharray="4 6"
-              />
-              <motion.path
-                d={d}
-                fill="none"
-                stroke="#00D6A0"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeDasharray="110 700"
-                initial={{ strokeDashoffset: 810, opacity: 0 }}
-                animate={{
-                  strokeDashoffset: [810, 0],
-                  opacity: [0, 1, 1, 0],
-                }}
-                transition={{
-                  duration: 3.4,
-                  delay: arc.delay,
-                  repeat: Infinity,
-                  repeatDelay: 1,
-                  ease: 'easeInOut',
-                }}
-              />
-            </g>
-          );
-        })}
-
-        {/* Pulsing city hub nodes */}
-        {HUBS.map((hub, idx) => (
-          <g key={hub.name} transform={`translate(${hub.x}, ${hub.y})`}>
-            <motion.circle
-              r={hub.primary ? 13 : 8}
-              fill="rgba(0, 214, 160, 0.28)"
-              stroke="#00A87E"
-              strokeWidth="1"
-              initial={{ scale: 0.65, opacity: 0.85 }}
-              animate={{ scale: [0.65, 1.9, 0.65], opacity: [0.85, 0, 0.85] }}
-              transition={{
-                duration: 2.6,
-                delay: idx * 0.2,
-                repeat: Infinity,
-                ease: 'easeOut',
-              }}
-            />
-            <circle
-              r={hub.primary ? 4.4 : 3}
-              fill={hub.primary ? '#007F6B' : '#00D6A0'}
-              stroke="#ffffff"
-              strokeWidth="1.2"
-            />
-            {hub.label && (
-              <text
-                x={hub.x > 840 ? -9 : 9}
-                y={hub.name === 'Noida' ? -4 : hub.name === 'Bengaluru' ? 12 : 4}
-                textAnchor={hub.x > 840 ? 'end' : 'start'}
-                fontSize="10"
-                fontWeight="700"
-                fill="#047857"
-              >
-                {hub.name}
-              </text>
-            )}
-          </g>
-        ))}
-      </svg>
-    </div>
+      className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+    />
   );
 }
