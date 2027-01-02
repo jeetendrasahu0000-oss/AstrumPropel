@@ -43,9 +43,9 @@ export function HeroSection() {
         <Threads
           color={isLight ? '#006b50' : '#00d6a0'}
           accentColor={isLight ? '#009973' : '#0b5c4a'}
-          lineCount={isLight ? 95 : 85}
-          thickness={isLight ? 1.35 : 0.65}
-          softness={isLight ? 0.6 : 1.25}
+          lineCount={isLight ? 85 : 85}
+          thickness={isLight ? 0.95 : 0.65}
+          softness={isLight ? 0.95 : 1.25}
           amplitude={1.6}
           distance={0.45}
           waves={1.05}
@@ -53,12 +53,12 @@ export function HeroSection() {
           split={0.04}
           fray={0.5}
           angle={18}
-          taper={isLight ? 0.35 : 0.85}
-          brightness={isLight ? 2 : 1.35}
+          taper={isLight ? 0.55 : 0.85}
+          brightness={isLight ? 1.85 : 1.35}
           parting={0.22}
           enableMouseInteraction
-          fade={isLight ? 0.05 : 0.18}
-          opacity={isLight ? 0.85 : 0.72}
+          fade={isLight ? 0.08 : 0.18}
+          opacity={isLight ? 0.32 : 0.72}
         />
       </div>
       <div
@@ -77,7 +77,10 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-2 max-w-2xl text-balance text-base leading-7 text-white/70 sm:mt-4 sm:text-lg sm:leading-8"
+          className={`mt-2 max-w-2xl text-balance rounded-2xl px-4 py-1.5 text-base font-medium leading-7 sm:mt-4 sm:text-lg sm:leading-8 ${
+            isLight ? 'bg-[#F4F7F5]/75 backdrop-blur-[3px]' : ''
+          }`}
+          style={{ color: isLight ? '#07241D' : 'rgba(255, 255, 255, 0.82)' }}
         >
           We engineer intelligent products across IT, robotics, embedded hardware, AI and digital growth —
           from first prototype to production scale.
