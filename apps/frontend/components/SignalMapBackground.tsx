@@ -163,9 +163,9 @@ export function SignalMapBackground() {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Crisp dotted continents (high contrast on both Light & Dark themes)
-      ctx.fillStyle = isLight ? 'rgba(5, 150, 105, 0.38)' : 'rgba(0, 214, 160, 0.42)';
-      const dotR = width < 640 ? 1.65 : 2.15;
+      // 1. Sleek Black / Gray dotted continents (high elegance, zero conflict)
+      ctx.fillStyle = isLight ? 'rgba(30, 41, 59, 0.28)' : 'rgba(148, 163, 184, 0.26)';
+      const dotR = width < 640 ? 1.5 : 2;
       for (let i = 0; i < dots.length; i++) {
         const [dx, dy] = dots[i];
         ctx.beginPath();
@@ -173,7 +173,7 @@ export function SignalMapBackground() {
         ctx.fill();
       }
 
-      // 2. Signal arcs & travelling luminous pulses
+      // 2. Monochrome Charcoal/Gray signal arcs & travelling luminous pulses
       const tSec = time * 0.001;
       for (let i = 0; i < ARC_LINKS.length; i++) {
         const [fromIdx, toIdx] = ARC_LINKS[i];
@@ -185,22 +185,22 @@ export function SignalMapBackground() {
         const y1 = b.y * height;
         const mx = (x0 + x1) / 2;
         const dist = Math.hypot(x1 - x0, y1 - y0);
-        const cy = Math.max(14, (y0 + y1) / 2 - dist * 0.25);
+        const cy = Math.max(14, (y0 + y1) / 2 - dist * 0.24);
 
         // Static dashed arc guide
         ctx.save();
-        ctx.setLineDash([4, 6]);
+        ctx.setLineDash([3, 6]);
         ctx.beginPath();
         ctx.moveTo(x0, y0);
         ctx.quadraticCurveTo(mx, cy, x1, y1);
-        ctx.strokeStyle = isLight ? 'rgba(4, 120, 87, 0.32)' : 'rgba(0, 214, 160, 0.26)';
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.22)' : 'rgba(148, 163, 184, 0.24)';
+        ctx.lineWidth = 1.1;
         ctx.stroke();
         ctx.restore();
 
         // Moving signal comet
         if (!reduceMotion) {
-          const progress = (tSec * 0.28 + i * 0.21) % 1;
+          const progress = (tSec * 0.26 + i * 0.21) % 1;
           const tailStart = Math.max(0, progress - 0.16);
 
           ctx.beginPath();
@@ -211,53 +211,53 @@ export function SignalMapBackground() {
             if (s === 0) ctx.moveTo(px, py);
             else ctx.lineTo(px, py);
           }
-          ctx.strokeStyle = isLight ? '#059669' : '#00D6A0';
-          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = isLight ? '#1E293B' : '#E2E8F0';
+          ctx.lineWidth = 2.1;
           ctx.lineCap = 'round';
           ctx.stroke();
 
           // Glowing head dot
           const [hx, hy] = quadPoint(progress, x0, y0, mx, cy, x1, y1);
           ctx.beginPath();
-          ctx.arc(hx, hy, 4, 0, Math.PI * 2);
-          ctx.fillStyle = isLight ? '#047857' : '#A7F3D0';
+          ctx.arc(hx, hy, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = isLight ? '#0F172A' : '#FFFFFF';
           ctx.fill();
         }
       }
 
-      // 3. Pulsing city hub nodes & labels
+      // 3. Pulsing black/gray city hub nodes & crisp labels
       for (let i = 0; i < HUBS.length; i++) {
         const hub = HUBS[i];
         const hx = hub.x * width;
         const hy = hub.y * height;
 
         if (!reduceMotion) {
-          const pulse = ((tSec * 0.65 + i * 0.17) % 1);
-          const pr = (hub.primary ? 6 : 4) + pulse * (hub.primary ? 18 : 11);
+          const pulse = (tSec * 0.62 + i * 0.17) % 1;
+          const pr = (hub.primary ? 5.5 : 3.5) + pulse * (hub.primary ? 15 : 9);
           ctx.beginPath();
           ctx.arc(hx, hy, pr, 0, Math.PI * 2);
           ctx.strokeStyle = isLight
-            ? `rgba(5, 150, 105, ${((1 - pulse) * 0.7).toFixed(3)})`
-            : `rgba(0, 214, 160, ${((1 - pulse) * 0.75).toFixed(3)})`;
-          ctx.lineWidth = 1.5;
+            ? `rgba(15, 23, 42, ${((1 - pulse) * 0.5).toFixed(3)})`
+            : `rgba(226, 232, 240, ${((1 - pulse) * 0.5).toFixed(3)})`;
+          ctx.lineWidth = 1.2;
           ctx.stroke();
         }
 
         ctx.beginPath();
-        ctx.arc(hx, hy, hub.primary ? 4.8 : 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = hub.primary ? '#047857' : isLight ? '#059669' : '#00D6A0';
+        ctx.arc(hx, hy, hub.primary ? 4.2 : 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? (hub.primary ? '#0F172A' : '#475569') : hub.primary ? '#FFFFFF' : '#94A3B8';
         ctx.fill();
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.3;
         ctx.strokeStyle = isLight ? '#FFFFFF' : '#020807';
         ctx.stroke();
 
-        if (hub.label && width >= 520) {
-          ctx.font = '600 10px Outfit, system-ui, sans-serif';
-          ctx.fillStyle = isLight ? 'rgba(6, 78, 59, 0.85)' : 'rgba(209, 250, 229, 0.85)';
-          const rightSide = hub.x > 0.82;
+        if (hub.label && width >= 460) {
+          ctx.font = '600 9.5px Outfit, system-ui, sans-serif';
+          ctx.fillStyle = isLight ? 'rgba(15, 23, 42, 0.72)' : 'rgba(203, 213, 225, 0.78)';
+          const rightSide = hub.x > 0.8;
           ctx.textAlign = rightSide ? 'right' : 'left';
-          const yOff = hub.name === 'Noida' ? -6 : hub.name === 'Bengaluru' ? 14 : 4;
-          ctx.fillText(hub.name, hx + (rightSide ? -8 : 8), hy + yOff);
+          const yOff = hub.name === 'Noida' ? -6 : hub.name === 'Bengaluru' ? 13 : 3;
+          ctx.fillText(hub.name, hx + (rightSide ? -7 : 7), hy + yOff);
         }
       }
 

@@ -27,22 +27,47 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      {/* Signal Map Hero Banner */}
-      <section className="relative overflow-hidden border-b border-[#00D6A0]/20 bg-[#020807] py-14 sm:py-20">
-        <SignalMapBackground />
-
+      {/* Signal Map Hero Banner — Split layout so text & map NEVER collide */}
+      <section className="relative overflow-hidden border-b border-[#00D6A0]/20 bg-[#020807] py-12 sm:py-16">
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.26em] text-[#00D6A0] uppercase">
-              Connect With AstrumPropel
-            </p>
-            <h1 className="font-display mt-2.5 text-3xl leading-[1.06] font-semibold tracking-tight text-white sm:text-5xl">
-              Global Vision. <span className="text-emerald-glow">Direct Engineering Support.</span>
-            </h1>
-            <p className="mt-4 text-sm leading-relaxed text-[#A5B8B1] sm:text-base">
-              Reach our teams across India for software, AI, robotics, PCB hardware, 3D printing,
-              store orders, and engineering college project guidance.
-            </p>
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            {/* Left — Razor-sharp Text */}
+            <div className="lg:col-span-5">
+              <p className="text-[11px] font-semibold tracking-[0.26em] text-[#00D6A0] uppercase">
+                Connect With AstrumPropel
+              </p>
+              <h1 className="font-display mt-2.5 text-3xl leading-[1.06] font-semibold tracking-tight text-white sm:text-5xl">
+                Global Vision.{' '}
+                <span className="text-emerald-glow">Direct Engineering Support.</span>
+              </h1>
+              <p className="mt-4 text-sm leading-relaxed text-[#A5B8B1] sm:text-base">
+                Reach our teams across India for software, AI, robotics, PCB hardware, 3D printing,
+                store orders, and engineering college project guidance.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3 text-xs">
+                <Link
+                  href="/quote"
+                  className="rounded-full bg-[#00D6A0] px-5 py-2.5 font-semibold text-[#020807] transition hover:bg-[#19e6b3]"
+                >
+                  Request Detailed Quote &rarr;
+                </Link>
+                <Link
+                  href="/college-projects"
+                  className="rounded-full border border-[#00D6A0]/30 px-4 py-2.5 font-semibold text-[#00D6A0] transition hover:bg-[#00D6A0]/10"
+                >
+                  College Project Support
+                </Link>
+              </div>
+              <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-[#A5B8B1]">
+                <FiClock className="h-3.5 w-3.5 text-[#00D6A0]" />
+                Mon – Sat · 10:00 AM – 7:00 PM IST
+              </p>
+            </div>
+
+            {/* Right — Dedicated Unobstructed Black/Gray Animated World Map */}
+            <div className="relative h-[220px] w-full overflow-hidden rounded-3xl border border-slate-300/40 bg-slate-500/5 sm:h-[290px] lg:col-span-7">
+              <SignalMapBackground />
+            </div>
           </div>
 
           {/* Enriched Quick Contact Strip */}
@@ -125,25 +150,6 @@ export default function ContactPage() {
                 </span>
               </span>
             </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs">
-            <span className="inline-flex items-center gap-1.5 text-[#A5B8B1]">
-              <FiClock className="h-3.5 w-3.5 text-[#00D6A0]" />
-              Mon – Sat · 10:00 AM – 7:00 PM IST
-            </span>
-            <Link
-              href="/quote"
-              className="rounded-full bg-[#00D6A0] px-4 py-1.5 font-semibold text-[#020807] transition hover:bg-[#19e6b3]"
-            >
-              Request Detailed Quote &rarr;
-            </Link>
-            <Link
-              href="/college-projects"
-              className="rounded-full border border-[#00D6A0]/30 px-4 py-1.5 font-semibold text-[#00D6A0] transition hover:bg-[#00D6A0]/10"
-            >
-              College Project Support
-            </Link>
           </div>
         </div>
       </section>
