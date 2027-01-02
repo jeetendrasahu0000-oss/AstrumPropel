@@ -39,26 +39,26 @@ export function HeroSection() {
         }}
       />
       {/* Interactive WebGL2 Threads Background (theme-aware contrast) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
         <Threads
-          color={isLight ? '#007f5f' : '#00d6a0'}
-          accentColor={isLight ? '#043f31' : '#0b5c4a'}
-          lineCount={85}
-          thickness={isLight ? 0.85 : 0.65}
-          softness={isLight ? 1.0 : 1.25}
+          color={isLight ? '#006b50' : '#00d6a0'}
+          accentColor={isLight ? '#009973' : '#0b5c4a'}
+          lineCount={isLight ? 95 : 85}
+          thickness={isLight ? 1.35 : 0.65}
+          softness={isLight ? 0.6 : 1.25}
           amplitude={1.6}
-          distance={0.42}
+          distance={0.45}
           waves={1.05}
           speed={0.55}
           split={0.04}
           fray={0.5}
           angle={18}
-          taper={isLight ? 0.65 : 0.85}
-          brightness={isLight ? 0.85 : 1.35}
+          taper={isLight ? 0.35 : 0.85}
+          brightness={isLight ? 2 : 1.35}
           parting={0.22}
           enableMouseInteraction
-          fade={0.18}
-          opacity={isLight ? 0.55 : 0.72}
+          fade={isLight ? 0.05 : 0.18}
+          opacity={isLight ? 0.85 : 0.72}
         />
       </div>
       <div
@@ -100,13 +100,13 @@ export function HeroSection() {
             size="md"
             radius={999}
             tint="#04241e"
-            tintOpacity={0.94}
+            tintOpacity={0.96}
             blur={8}
             textColor="#FFFFFF"
             lineColor="#00d6a0"
             baseColor="#1b5e4d"
             intensity={1}
-            idleIntensity={0.45}
+            idleIntensity={0.5}
             shineSize={14}
             shineFade={38}
             thickness={1.4}
@@ -114,10 +114,10 @@ export function HeroSection() {
             followMouse
             proximity={250}
             onClick={() => router.push('/contact')}
-            className="flex-1 whitespace-nowrap !px-3 !py-3 !text-[13px] !text-white sm:flex-none sm:!px-7 sm:!py-3.5 sm:!text-sm"
+            className="flex-1 whitespace-nowrap !px-3 !py-3 !text-[13px] sm:flex-none sm:!px-7 sm:!py-3.5 sm:!text-sm"
             style={{ color: '#FFFFFF' }}
           >
-            <span style={{ color: '#FFFFFF' }}>Start a Project</span>
+            Start a Project
           </SpecularButton>
         </motion.div>
 

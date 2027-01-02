@@ -78,4 +78,5 @@
   display: inline-flex;
   align-items: center;
   gap: inherit;
+  color: var(--sb-text-color, #ffffff);
 }
