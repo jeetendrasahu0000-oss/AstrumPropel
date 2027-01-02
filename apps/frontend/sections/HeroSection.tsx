@@ -1,12 +1,15 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiChevronDown } from 'react-icons/fi';
 import { ParticleWordmark } from '@/components/ParticleWordmark';
 import { LiquidRippleCanvas } from '@/components/LiquidRippleCanvas';
+import SpecularButton from '@/components/SpecularButton';
 
 export function HeroSection() {
+  const router = useRouter();
   return (
     <section className="relative flex min-h-[82svh] flex-col overflow-hidden bg-[#020807] pt-[76px] text-white sm:min-h-[90vh] sm:pt-[84px]">
       {/* Pure emerald atmospheric ambient glow */}
@@ -55,12 +58,28 @@ export function HeroSection() {
             Explore Our Services
             <FiArrowRight className="hidden transition-transform group-hover:translate-x-0.5 sm:block" />
           </Link>
-          <Link
-            href="/contact"
-            className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white/20 px-3 py-3 text-[13px] font-semibold text-white transition hover:border-white/50 hover:bg-white/5 sm:flex-none sm:px-7 sm:py-3.5 sm:text-sm"
+          <SpecularButton
+            size="md"
+            radius={999}
+            tint="#04241e"
+            tintOpacity={0.94}
+            blur={8}
+            textColor="#f5f5f5"
+            lineColor="#00d6a0"
+            baseColor="#1b5e4d"
+            intensity={1}
+            idleIntensity={0.45}
+            shineSize={14}
+            shineFade={38}
+            thickness={1.4}
+            glow={1}
+            followMouse
+            proximity={250}
+            onClick={() => router.push('/contact')}
+            className="flex-1 whitespace-nowrap !px-3 !py-3 !text-[13px] sm:flex-none sm:!px-7 sm:!py-3.5 sm:!text-sm"
           >
             Start a Project
-          </Link>
+          </SpecularButton>
         </motion.div>
 
         <motion.a
