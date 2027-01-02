@@ -72,7 +72,7 @@ export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
         </div>
 
         {/* Interactive WebGL2 Liquid Drag Showcase */}
-        <div className="mt-8 overflow-hidden rounded-3xl border border-[#00D6A0]/25 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
+        <div className="mt-8 overflow-hidden rounded-3xl">
           <div className="h-[340px] sm:h-[440px] lg:h-[540px]">
             <LiquidDrag
               initialIndex={0}

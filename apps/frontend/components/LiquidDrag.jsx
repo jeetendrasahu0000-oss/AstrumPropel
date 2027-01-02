@@ -7,29 +7,29 @@ const DEFAULT_ITEMS = [
   {
     title: 'Robotics',
     image: '/images/services/robotics.webp',
-    background: '#d8ede6',
-    color: '#062c22',
+    background: '#020807',
+    color: '#e8faf4',
     imageScale: 1.28
   },
   {
     title: 'PCB Design',
     image: '/images/services/pcb-design.webp',
-    background: '#e6ecea',
-    color: '#0f172a',
+    background: '#020807',
+    color: '#e8faf4',
     imageScale: 1.26
   },
   {
     title: 'AI Systems',
     image: '/images/services/artificial-intelligence.webp',
-    background: '#d2e6df',
-    color: '#042f2e',
+    background: '#020807',
+    color: '#e8faf4',
     imageScale: 1.28
   },
   {
     title: 'Web & SaaS',
     image: '/images/services/web-development.webp',
-    background: '#e9eef0',
-    color: '#1e293b',
+    background: '#020807',
+    color: '#e8faf4',
     imageScale: 1.26
   }
 ];
@@ -69,7 +69,7 @@ vec3 slide(vec2 p, float offset, vec3 bg, sampler2D title, sampler2D product, ve
   float scale = min(1.0, aspect / 1.9);
   float unit = min(1.0, aspect * 0.85);
   vec2 light = (p - vec2(0.5 - offset * 0.2, 0.30)) * vec2(aspect, 1.0);
-  vec3 color = bg + 0.094 * exp(-2.55 * dot(light, light));
+  vec3 color = bg + 0.022 * exp(-2.55 * dot(light, light));
 
   vec2 t = (p - vec2(0.5 - offset * 0.2422, 0.145 + 0.03 * (1.0 - scale) + 0.07 * abs(offset))) * vec2(aspect, 1.0);
   t.y += 0.06 * offset * t.x;
