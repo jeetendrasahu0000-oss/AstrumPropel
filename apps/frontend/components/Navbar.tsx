@@ -110,12 +110,14 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* Desktop — Sleek GooeyNav Center Pill Header */}
-      <div className="hidden h-[80px] items-center justify-between px-6 backdrop-blur-xl lg:flex xl:px-10"
+      <div
+        className="hidden h-[80px] backdrop-blur-xl lg:block"
         style={{
           background:
             theme === 'dark' ? 'rgba(2, 8, 7, 0.72)' : 'rgba(248, 252, 250, 0.82)',
         }}
       >
+        <div className="mx-auto flex h-full w-full max-w-[1200px] items-center justify-between px-6">
         <Link
           href="/"
           aria-label="AstrumPropel Home"
@@ -169,6 +171,7 @@ export function Navbar() {
             <span>Contact</span>
             <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
+        </div>
         </div>
       </div>
 

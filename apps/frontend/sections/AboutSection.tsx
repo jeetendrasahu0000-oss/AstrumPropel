@@ -3,12 +3,41 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { FiPlus, FiCornerRightDown, FiArrowUpRight } from 'react-icons/fi';
+import { FiPlus, FiCornerRightDown, FiArrowUpRight, FiCompass, FiCpu, FiLayers, FiShield, FiTrendingUp } from 'react-icons/fi';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 const STATS = [
   { value: '9+', label: 'Technology Service Categories' },
-  { value: '100%', label: 'Innovation Focus' },
+  { value: '5', label: 'India Engineering Hubs' },
   { value: 'End-to-End', label: 'Digital & Hardware Solutions' },
+];
+
+const CORE_PILLARS = [
+  {
+    title: 'First-Principles Engineering',
+    description: 'Every system is architected for reliability, clean maintainability, and real-world load.',
+    icon: FiCompass,
+  },
+  {
+    title: 'Hardware + Software Fusion',
+    description: 'From custom PCBs and firmware to cloud dashboards and mobile apps under one roof.',
+    icon: FiCpu,
+  },
+  {
+    title: 'AI-Native Architecture',
+    description: 'Workflow automation, chatbots, and intelligent pipelines integrated where they create real value.',
+    icon: FiLayers,
+  },
+  {
+    title: 'Transparent Execution',
+    description: 'Clear milestones, versioned repositories, and honest communication at every stage.',
+    icon: FiShield,
+  },
+  {
+    title: 'Long-Term Growth Support',
+    description: 'Post-launch maintenance, technical SEO, and continuous iteration after deployment.',
+    icon: FiTrendingUp,
+  },
 ];
 
 export function AboutSection({ compact = true }: { compact?: boolean }) {
@@ -127,6 +156,33 @@ export function AboutSection({ compact = true }: { compact?: boolean }) {
                     </p>
                   </div>
                 ))}
+              </div>
+
+              {/* 5 Core Engineering Pillars — React Bits SpotlightCard Grid */}
+              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {CORE_PILLARS.map((pillar, idx) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <SpotlightCard
+                      key={pillar.title}
+                      className={`p-5 ${idx === 4 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00D6A0]/30 bg-[#00D6A0]/10 text-[#00D6A0]">
+                          <Icon className="h-4.5 w-4.5" />
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-display text-base font-semibold text-white">
+                            {pillar.title}
+                          </h3>
+                          <p className="mt-1 text-xs leading-relaxed text-[#A5B8B1]">
+                            {pillar.description}
+                          </p>
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  );
+                })}
               </div>
 
               {compact && (

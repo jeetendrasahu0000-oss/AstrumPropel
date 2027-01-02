@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FiPlus, FiCornerRightDown, FiArrowUpRight } from 'react-icons/fi';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { PROCESS_STEPS } from '@/lib/data';
 
 export function ProcessSection() {
@@ -53,33 +54,33 @@ export function ProcessSection() {
             </div>
           </div>
 
-          <div className="divide-y divide-white/10 border-t border-b border-white/10 lg:col-span-8">
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
             {PROCESS_STEPS.map((item, idx) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.42, delay: idx * 0.05 }}
-                className="group relative grid grid-cols-1 gap-4 py-8 pl-0 transition-all duration-300 hover:pl-4 sm:grid-cols-12 sm:items-center sm:gap-6"
               >
-                {/* Hover Emerald Left Bar */}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-6 bottom-6 left-0 w-[2px] origin-top scale-y-0 bg-[#00D6A0] transition-transform duration-300 group-hover:scale-y-100"
-                />
+                <SpotlightCard className="group h-full p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-display text-3xl font-light text-[#00D6A0]">
+                      {item.step}
+                    </span>
+                    <span className="rounded-full border border-[#00D6A0]/25 bg-[#00D6A0]/10 px-2.5 py-1 text-[10px] font-semibold tracking-widest text-[#00D6A0] uppercase">
+                      Stage {idx + 1}
+                    </span>
+                  </div>
 
-                <span className="font-display text-3xl font-light text-[#00D6A0] sm:col-span-2 sm:text-4xl">
-                  {item.step}
-                </span>
+                  <h3 className="font-display mt-4 text-xl font-semibold text-white transition group-hover:text-[#00D6A0]">
+                    {item.title}
+                  </h3>
 
-                <h3 className="font-display text-2xl font-semibold text-white transition group-hover:text-[#00D6A0] sm:col-span-4">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-[#A5B8B1] sm:col-span-6">
-                  {item.description}
-                </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#A5B8B1]">
+                    {item.description}
+                  </p>
+                </SpotlightCard>
               </motion.div>
             ))}
           </div>
