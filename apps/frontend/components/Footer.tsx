@@ -104,6 +104,7 @@ export function Footer() {
                   alt="AstrumPropel Logo"
                   fill
                   sizes="40px"
+                  loading="lazy"
                   className="logo-dark object-contain"
                 />
                 <Image
@@ -111,6 +112,7 @@ export function Footer() {
                   alt="AstrumPropel Logo"
                   fill
                   sizes="40px"
+                  loading="lazy"
                   className="logo-light object-contain"
                 />
               </div>

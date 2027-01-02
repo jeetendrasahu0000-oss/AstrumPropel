@@ -106,6 +106,7 @@ export function MotionShowcaseSection() {
                   src={item.img}
                   alt={item.title}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 640px) 50vw, 40vw"
                   className={`object-cover object-center transition-all duration-700 ${
                     expanded

@@ -182,6 +182,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
                     src={darkImg}
                     alt={`${service.title} — AstrumPropel`}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 640px) 82vw, 480px"
                     className="logo-dark object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />
@@ -189,6 +190,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
                     src={lightImg}
                     alt={`${service.title} — AstrumPropel`}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 640px) 82vw, 480px"
                     className="logo-light object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />

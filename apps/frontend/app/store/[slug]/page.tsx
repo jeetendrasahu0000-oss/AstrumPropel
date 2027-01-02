@@ -157,6 +157,8 @@ export default async function ProductDetailPage({
             <img
               src={gallery[0]}
               alt={product.title}
+              decoding="async"
+              fetchPriority="high"
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
@@ -173,6 +175,8 @@ export default async function ProductDetailPage({
                 <img
                   src={src}
                   alt={`${product.title} view ${i + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-square w-full object-cover"
                 />
               </a>
@@ -235,6 +239,8 @@ export default async function ProductDetailPage({
                   <img
                     src={item.imageUrl}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[4/3] w-full object-cover"
                   />
                 )}
