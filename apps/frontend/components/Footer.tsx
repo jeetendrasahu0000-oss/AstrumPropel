@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FiMail, FiPhone, FiMapPin, FiArrowRight, FiCheck } from 'react-icons/fi';
-import { FaInstagram, FaLinkedinIn, FaFacebookF, FaYoutube } from 'react-icons/fa6';
+import { FaInstagram, FaLinkedinIn, FaFacebookF, FaYoutube, FaXTwitter } from 'react-icons/fa6';
 import { SITE_CONFIG } from '@/lib/seo';
 import { trackEvent } from '@/lib/analytics';
 
@@ -127,6 +127,7 @@ export function Footer() {
                 { label: 'LinkedIn', href: SITE_CONFIG.socials.linkedin || '/contact', icon: FaLinkedinIn },
                 { label: 'Facebook', href: SITE_CONFIG.socials.facebook || '/contact', icon: FaFacebookF },
                 { label: 'YouTube', href: SITE_CONFIG.socials.youtube || '/contact', icon: FaYoutube },
+                { label: 'X', href: SITE_CONFIG.socials.x || 'https://x.com/astrumpropel', icon: FaXTwitter },
               ].map((item) => {
                 const Icon = item.icon;
                 return (

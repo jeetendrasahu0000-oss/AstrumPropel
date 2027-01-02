@@ -35,6 +35,7 @@ export const SITE_CONFIG = {
     linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || 'https://www.linkedin.com/company/astrum-propel/',
     facebook: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || 'https://www.facebook.com/profile.php?id=61585741092206',
     youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || 'https://www.youtube.com/@AstrumPropel',
+    x: process.env.NEXT_PUBLIC_SOCIAL_X || 'https://x.com/astrumpropel',
   },
 };
 
