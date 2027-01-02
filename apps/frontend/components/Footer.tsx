@@ -264,7 +264,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="col-span-2 rounded-2xl border border-[#00D6A0]/15 bg-[#041512]/50 p-4 lg:col-span-1 lg:rounded-none lg:border-none lg:bg-transparent lg:p-0">
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="text-[11px] font-semibold tracking-[0.2em] text-[#00D6A0] uppercase">
               Contact &amp; Offices
             </h3>
@@ -291,11 +291,11 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#00D6A0]" />
-                <ul className="flex flex-wrap gap-1.5 text-xs lg:block lg:space-y-1 lg:leading-relaxed">
+                <ul className="flex flex-wrap gap-1.5 text-xs lg:block lg:space-y-1.5 lg:text-sm lg:leading-relaxed">
                   {SITE_CONFIG.locations.map((loc) => (
                     <li
                       key={loc}
-                      className="rounded-full border border-[#00D6A0]/20 bg-[#020807]/60 px-2.5 py-0.5 lg:rounded-none lg:border-none lg:bg-transparent lg:p-0"
+                      className="rounded-full border border-[#00D6A0]/30 px-2.5 py-0.5 lg:rounded-none lg:border-none lg:p-0"
                     >
                       {loc}
                     </li>
